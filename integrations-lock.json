@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-24",
+  "checked_at": "2026-12-02",
   "requested_links": 23,
   "repositories": [
     {
@@ -82,14 +82,14 @@
     },
     {
       "repo": "Graphify-Labs/graphify",
-      "ref": "5ce8fceff41d1b636f872b6206b917ec2af7ac54",
+      "ref": "d249de367088771edfe9acbc9613583899cafc89",
       "url": "https://github.com/Graphify-Labs/graphify",
       "license": "Apache-2.0",
       "skills": [
         "graphify"
       ],
       "kind": "python",
-      "package": "graphifyy==0.9.118"
+      "package": "graphifyy==0.9.124"
     },
     {
       "repo": "headroomlabs-ai/headroom",
@@ -104,14 +104,14 @@
     },
     {
       "repo": "heygen-com/hyperframes",
-      "ref": "304a9444e92cb5f413c3e5f34d4b79974456f571",
+      "ref": "a6a5ac504c86d3deb0236592fa0bc375d2bcd3f2",
       "url": "https://github.com/heygen-com/hyperframes",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "npm",
-      "package": "hyperframes@0.9.88",
+      "package": "hyperframes@0.10.8",
       "plugin": "hyperframes",
-      "version": "0.9.88"
+      "version": "0.10.8"
     },
     {
       "repo": "iamneilroberts/claude-skills",
@@ -185,7 +185,7 @@
     },
     {
       "repo": "remotion-dev/skills",
-      "ref": "1441a11e95db35443bd76bb318386c0d3ca00053",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "url": "https://github.com/remotion-dev/skills",
       "license": "NOASSERTION",
       "skills": [
@@ -206,13 +206,13 @@
     },
     {
       "repo": "thedotmack/claude-mem",
-      "ref": "a046a6a9fd8fb1cc56466194487dca94e8212409",
+      "ref": "7cf21292dbd4de396a7d71e8b0ca3daf7623d455",
       "url": "https://github.com/thedotmack/claude-mem",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "skills",
       "plugin": "claude-mem",
-      "version": "16.1.2"
+      "version": "17.2.0"
     },
     {
       "repo": "vercel-labs/agent-browser",

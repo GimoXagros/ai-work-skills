@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/thedotmack/claude-mem.git",
-        "ref": "a046a6a9fd8fb1cc56466194487dca94e8212409"
+        "ref": "7cf21292dbd4de396a7d71e8b0ca3daf7623d455"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -61,7 +61,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/heygen-com/hyperframes.git",
-        "ref": "304a9444e92cb5f413c3e5f34d4b79974456f571"
+        "ref": "a6a5ac504c86d3deb0236592fa0bc375d2bcd3f2"
       },
       "policy": {
         "installation": "AVAILABLE",

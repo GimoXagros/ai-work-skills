@@ -1,3 +1,5 @@
+Current integration release: [v2026.12.02.1](../RELEASE_NOTES_v2026.12.02.1.md). Use claude-mem@17.2.0 when installing the current local worker.
+
 ## Claude-Mem 16.1.2 (2026-11-24)
 
 Use the existing local-worker update procedure below with claude-mem@16.1.2. The local health endpoint observed after restart is http://127.0.0.1:37742/api/health. See the [release notes](../RELEASE_NOTES_v2026.11.24.3.md) for validation details.

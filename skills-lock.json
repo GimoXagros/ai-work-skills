@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-11-24",
+  "checked_at": "2026-12-02",
   "skills": [
     {
       "name": "exec-plan",
@@ -461,7 +461,7 @@
       "name": "remotion-best-practices",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-best-practices",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-best-practices",
       "status": "current"
     },
@@ -469,7 +469,7 @@
       "name": "remotion-captions",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-captions",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-captions",
       "status": "current"
     },
@@ -477,7 +477,7 @@
       "name": "remotion-create",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-create",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-create",
       "status": "current"
     },
@@ -485,7 +485,7 @@
       "name": "remotion-docs",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-docs",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-docs",
       "status": "current"
     },
@@ -493,7 +493,7 @@
       "name": "remotion-interactivity",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-interactivity",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-interactivity",
       "status": "current"
     },
@@ -501,7 +501,7 @@
       "name": "remotion-maps",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-maps",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-maps",
       "status": "current"
     },
@@ -509,7 +509,7 @@
       "name": "remotion-markup",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-markup",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-markup",
       "status": "current"
     },
@@ -517,7 +517,7 @@
       "name": "remotion-multimedia",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-multimedia",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-multimedia",
       "status": "current"
     },
@@ -525,7 +525,7 @@
       "name": "remotion-render",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-render",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-render",
       "status": "current"
     },
@@ -533,7 +533,7 @@
       "name": "remotion-saas",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-saas",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-saas",
       "status": "current"
     },
@@ -541,7 +541,7 @@
       "name": "remotion-studio",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-studio",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-studio",
       "status": "current"
     },
@@ -549,7 +549,7 @@
       "name": "remotion-upgrade",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-upgrade",
-      "ref": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
+      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       "requested_name": "remotion-upgrade",
       "status": "current"
     },
@@ -570,9 +570,9 @@
       "source": "bundled",
       "path": "skills/graphify",
       "status": "custom",
-      "version": "2026.11.24.1",
+      "version": "2026.12.02.1",
       "upstream_repo": "Graphify-Labs/graphify",
-      "upstream_ref": "5ce8fceff41d1b636f872b6206b917ec2af7ac54",
+      "upstream_ref": "d249de367088771edfe9acbc9613583899cafc89",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
     },
     {
