@@ -1,4 +1,4 @@
-Current integration release: [v2026.12.02.1](../RELEASE_NOTES_v2026.12.02.1.md). Use claude-mem@17.2.0 when installing the current local worker.
+Current integration release: [v2026.12.14.1](../RELEASE_NOTES_v2026.12.14.1.md). Use claude-mem@17.4.1 when installing the current local worker.
 
 ## Claude-Mem 16.1.2 (2026-11-24)
 

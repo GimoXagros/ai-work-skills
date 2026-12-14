@@ -55,7 +55,7 @@ python setup_tools.py
 python setup_integrations.py --install --plugins --user-path
 ```
 
-77개 스킬 구성은 기본 브랜치 `main`에서 제공합니다. 최신 배포 내용은 [v2026.12.02.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.02.1)와 [배포 기록](RELEASE_NOTES_v2026.12.02.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
+77개 스킬 구성은 기본 브랜치 `main`에서 제공합니다. 최신 배포 내용은 [v2026.12.14.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.14.1)와 [배포 기록](RELEASE_NOTES_v2026.12.14.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
 `setup_tools.py`는 글리프 생성에 필요한 Pillow와 fontTools를 저장소의 `.venv`에 설치합니다.
@@ -116,7 +116,7 @@ python setup_tools.py
 직접 제작한 스킬은 OpenAI 또는 외부 프로젝트의 공식 배포물로 표시하지 않습니다.
 
 
-`humanize-korean`은 epoko77-ai/im-not-ai v2.3.2의 MIT 원본을 Codex용 독립 복사 번들로 제공합니다. 한국어 의미·수치·인용을 보존하며 진단, 윤문, 변경률 및 보존 검사를 실행합니다. Python 표준 라이브러리만 사용하며 `$humanize-korean`으로 호출할 수 있습니다.
+`humanize-korean`은 epoko77-ai/im-not-ai v2.5.4의 MIT 원본을 Codex용 독립 복사 번들로 제공합니다. 한국어 의미·수치·인용을 보존하며 진단, 윤문, 변경률 및 보존 검사를 실행합니다. Python 표준 라이브러리만 사용하며 `$humanize-korean`으로 호출할 수 있습니다.
 
 새 3개는 고정 원본 안내에 연결하는 Codex용 번들 스킬입니다. kr-patch-qa의 상세 QA 표준은 사용 시 원본에서 읽으며, 템플릿 파일과 emucap MCP·에뮬레이터 설치는 해당 작업을 요청할 때 수행합니다. 스킬 설치만으로 런타임 설치나 게임 검증을 완료하지 않습니다.
 

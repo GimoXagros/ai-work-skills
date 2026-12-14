@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-02",
+  "checked_at": "2026-12-14",
   "requested_links": 23,
   "repositories": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "repo": "anthropics/claude-plugins-official",
-      "ref": "ea10b213686c90bb1984b2016937310e05336cf3",
+      "ref": "7e7f47e4b274a3a732a9f69cdf6f8548d21e4685",
       "url": "https://github.com/anthropics/claude-plugins-official",
       "license": "Apache-2.0",
       "skills": [
@@ -36,13 +36,13 @@
     },
     {
       "repo": "dietrichgebert/ponytail",
-      "ref": "7801d061243d7b753bad0e0b3c057cd250b11755",
+      "ref": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
       "url": "https://github.com/dietrichgebert/ponytail",
       "license": "MIT",
       "skills": [],
       "kind": "skills",
       "plugin": "ponytail",
-      "version": "5.3.3"
+      "version": "5.4.0"
     },
     {
       "repo": "ffmpeg/ffmpeg",
@@ -82,14 +82,14 @@
     },
     {
       "repo": "Graphify-Labs/graphify",
-      "ref": "d249de367088771edfe9acbc9613583899cafc89",
+      "ref": "8eb5e25e13da200fd8bef51aa07a45626f690acc",
       "url": "https://github.com/Graphify-Labs/graphify",
       "license": "Apache-2.0",
       "skills": [
         "graphify"
       ],
       "kind": "python",
-      "package": "graphifyy==0.9.124"
+      "package": "graphifyy==0.9.130"
     },
     {
       "repo": "headroomlabs-ai/headroom",
@@ -104,14 +104,14 @@
     },
     {
       "repo": "heygen-com/hyperframes",
-      "ref": "a6a5ac504c86d3deb0236592fa0bc375d2bcd3f2",
+      "ref": "929059f380980ee733dcf44edc1784ac25eabab1",
       "url": "https://github.com/heygen-com/hyperframes",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "npm",
-      "package": "hyperframes@0.10.8",
+      "package": "hyperframes@0.10.42",
       "plugin": "hyperframes",
-      "version": "0.10.8"
+      "version": "0.10.42"
     },
     {
       "repo": "iamneilroberts/claude-skills",
@@ -155,13 +155,13 @@
     },
     {
       "repo": "obra/superpowers",
-      "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "url": "https://github.com/obra/superpowers",
       "license": "MIT",
       "skills": [],
       "kind": "skills",
       "plugin": "superpowers",
-      "version": "7.0.2"
+      "version": "7.1.0"
     },
     {
       "repo": "open-gsd/gsd-core",
@@ -185,7 +185,7 @@
     },
     {
       "repo": "remotion-dev/skills",
-      "ref": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
       "url": "https://github.com/remotion-dev/skills",
       "license": "NOASSERTION",
       "skills": [
@@ -206,13 +206,13 @@
     },
     {
       "repo": "thedotmack/claude-mem",
-      "ref": "7cf21292dbd4de396a7d71e8b0ca3daf7623d455",
+      "ref": "b7bdad16b58dbafc71c90b993cfcb1de289ed808",
       "url": "https://github.com/thedotmack/claude-mem",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "skills",
       "plugin": "claude-mem",
-      "version": "17.2.0"
+      "version": "17.4.1"
     },
     {
       "repo": "vercel-labs/agent-browser",

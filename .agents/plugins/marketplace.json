@@ -22,7 +22,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/thedotmack/claude-mem.git",
-        "ref": "7cf21292dbd4de396a7d71e8b0ca3daf7623d455"
+        "ref": "b7bdad16b58dbafc71c90b993cfcb1de289ed808"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -35,7 +35,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/dietrichgebert/ponytail.git",
-        "ref": "7801d061243d7b753bad0e0b3c057cd250b11755"
+        "ref": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -48,7 +48,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/obra/superpowers.git",
-        "ref": "22f0b463e7a5e579904dd6211a520321035526f7"
+        "ref": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -61,7 +61,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/heygen-com/hyperframes.git",
-        "ref": "a6a5ac504c86d3deb0236592fa0bc375d2bcd3f2"
+        "ref": "929059f380980ee733dcf44edc1784ac25eabab1"
       },
       "policy": {
         "installation": "AVAILABLE",
