@@ -20,7 +20,7 @@ class LogAnalyzerTests(unittest.TestCase):
     def test_v3_manifest_no_runtime_dependency(self):
         manifest = json.loads((ROOT / 'skills-lock.json').read_text(encoding='utf-8'))
         entry = next(s for s in manifest['skills'] if s['name'] == 'log-analyzer')
-        self.assertEqual(entry['version'], '3.0.0')
+        self.assertEqual(entry['version'], '3.1.0')
         self.assertEqual(entry['requested_name'], 'log-analyzer')
         self.assertEqual(entry['path'], 'skills/log-analyzer')
         self.assertEqual(entry['source'], 'bundled')

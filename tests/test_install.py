@@ -23,6 +23,9 @@ class InstallerTests(unittest.TestCase):
             manifest = json.loads((ROOT / 'skills-lock.json').read_text())
             for skill in manifest['skills']:
                 self.assertTrue((destination / skill['name'] / 'SKILL.md').is_file())
+            taste = (destination / 'design-taste-frontend/SKILL.md').read_text(encoding='utf-8')
+            self.assertNotIn('hooks:', taste.split('---', 2)[1])
+            self.assertIn('# Taste Skill', taste)
             again = self.invoke(destination)
             self.assertEqual(again.returncode, 0, again.stderr)
             self.assertEqual(again.stdout.count('CURRENT:'), len(manifest['skills']))

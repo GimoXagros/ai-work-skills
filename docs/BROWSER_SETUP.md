@@ -54,6 +54,8 @@ pwsh -NoProfile -File ./verify_browser.ps1 -NoDaemon
 
 `MCP tool call requires approval, but approval policy is never`는 설치 실패가 아니라 도구 승인을 받을 수 없는 세션이라는 뜻입니다. 위 대화형 창에서 사용자 승인을 받아 검사합니다. 훅 신뢰(`/hooks`)와 MCP 도구 승인은 별개입니다. 조직 정책이 승인을 제한한다면 우회하지 말고 관리자에게 확인합니다.
 
+앱 실행 환경을 상속해 명령 실행이 실패할 때는 [독립 CLI 설정](CODEX_WINDOWS.md)을 따릅니다.
+
 ## 확인한 범위
 
 2026-10-21 유지보수 PC의 새 대화형 CLI 세션에서 `--no-daemon`으로 시작하고 사용자 승인 후 두 도구가 모두 completed 상태로 끝났습니다. 같은 페이지 ID의 제목·본문 및 작업 완료 기록을 확인했습니다. 이전 검사에서는 목록 예산 변경 후 용량 초과 경고가 사라졌고 567개 스킬의 활성 상태를 유지했습니다. 이 수치는 당시 PC 전체 인벤토리이며 저장소의 독립 관리 스킬 64개와 다릅니다.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-14",
+  "checked_at": "2026-12-20",
   "requested_links": 23,
   "repositories": [
     {
@@ -57,7 +57,7 @@
     },
     {
       "repo": "firecrawl/firecrawl",
-      "ref": "1b8a04f1c56cc1fc28bc4e2cc6ee28b50b26bae0",
+      "ref": "29c815d941a34d0ed0003e58457d3f472d0815a7",
       "url": "https://github.com/firecrawl/firecrawl",
       "license": "AGPL-3.0",
       "skills": [
@@ -68,7 +68,7 @@
         "firecrawl-build"
       ],
       "kind": "npm",
-      "package": "firecrawl-cli@1.28.0"
+      "package": "firecrawl-cli@1.32.0"
     },
     {
       "repo": "gagnonjung/kr-patch-qa",
@@ -82,36 +82,36 @@
     },
     {
       "repo": "Graphify-Labs/graphify",
-      "ref": "8eb5e25e13da200fd8bef51aa07a45626f690acc",
+      "ref": "05849b4d4fca94a4cba8b70501346720246106ed",
       "url": "https://github.com/Graphify-Labs/graphify",
       "license": "Apache-2.0",
       "skills": [
         "graphify"
       ],
       "kind": "python",
-      "package": "graphifyy==0.9.130"
+      "package": "graphifyy==0.9.131"
     },
     {
       "repo": "headroomlabs-ai/headroom",
-      "ref": "a616232d7506cbc94144ad0f43e8df466c53ef09",
+      "ref": "af6d75592d3ebf090f50c09d621efabb9b0f5ff0",
       "url": "https://github.com/headroomlabs-ai/headroom",
       "license": "Apache-2.0",
       "skills": [
         "headroom"
       ],
       "kind": "python",
-      "package": "headroom-ai[proxy,code,mcp]==0.42.0"
+      "package": "headroom-ai[proxy,code,mcp]==0.46.0"
     },
     {
       "repo": "heygen-com/hyperframes",
-      "ref": "929059f380980ee733dcf44edc1784ac25eabab1",
+      "ref": "c9e8ccfe18c09e5eda1963b9978fa8f0de76e640",
       "url": "https://github.com/heygen-com/hyperframes",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "npm",
-      "package": "hyperframes@0.10.42",
+      "package": "hyperframes@0.10.52",
       "plugin": "hyperframes",
-      "version": "0.10.42"
+      "version": "0.10.52"
     },
     {
       "repo": "iamneilroberts/claude-skills",
@@ -125,7 +125,7 @@
     },
     {
       "repo": "leonxlnx/taste-skill",
-      "ref": "f624f37a8c650b9cc550253104925efe4c8de246",
+      "ref": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
       "url": "https://github.com/leonxlnx/taste-skill",
       "license": "MIT",
       "skills": [
@@ -165,12 +165,12 @@
     },
     {
       "repo": "open-gsd/gsd-core",
-      "ref": "b14172e38d02aeab483856949453264228886517",
+      "ref": "f42dd5f1c71c83bc920c39b214c6d7dc23dfb1a4",
       "url": "https://github.com/open-gsd/gsd-core",
       "license": "MIT",
       "skills": [],
       "kind": "npm",
-      "package": "@opengsd/gsd-core@1.20.0"
+      "package": "@opengsd/gsd-core@1.25.0"
     },
     {
       "repo": "openai/whisper",
@@ -185,7 +185,7 @@
     },
     {
       "repo": "remotion-dev/skills",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "url": "https://github.com/remotion-dev/skills",
       "license": "NOASSERTION",
       "skills": [
@@ -206,28 +206,28 @@
     },
     {
       "repo": "thedotmack/claude-mem",
-      "ref": "b7bdad16b58dbafc71c90b993cfcb1de289ed808",
+      "ref": "1e9d21e830367601e4ecca8afe9ec936afa16847",
       "url": "https://github.com/thedotmack/claude-mem",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "skills",
       "plugin": "claude-mem",
-      "version": "17.4.1"
+      "version": "17.14.1"
     },
     {
       "repo": "vercel-labs/agent-browser",
-      "ref": "dac13bb87468fe9d74a040d862720f6cc17a9565",
+      "ref": "bc164e7293773c52daa7444d79984543099a5c2f",
       "url": "https://github.com/vercel-labs/agent-browser",
       "license": "Apache-2.0",
       "skills": [
         "agent-browser"
       ],
       "kind": "npm",
-      "package": "agent-browser@0.41.2"
+      "package": "agent-browser@0.45.1"
     },
     {
       "repo": "vercel-labs/skills",
-      "ref": "13e4063a1cf913f5606d57d42ab83a86f5001e04",
+      "ref": "97dc068369c333513f644050f39315cb745d73d4",
       "url": "https://github.com/vercel-labs/skills",
       "license": "MIT",
       "skills": [
@@ -237,14 +237,14 @@
     },
     {
       "repo": "yt-dlp/yt-dlp",
-      "ref": "fa9886678eb65103303c627b8e013f13f8999b41",
+      "ref": "5069ada7332af7fa0f9ac3c770f402489621cbd7",
       "url": "https://github.com/yt-dlp/yt-dlp",
       "license": "Unlicense",
       "skills": [
         "yt-dlp"
       ],
       "kind": "python",
-      "package": "yt-dlp==2026.10.26"
+      "package": "yt-dlp==2026.12.12"
     }
   ],
   "bootstrap": {

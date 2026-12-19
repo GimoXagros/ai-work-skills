@@ -28,6 +28,15 @@ def inventory(folder):
             result[file.relative_to(folder).as_posix()] = hashlib.sha256(file.read_bytes()).hexdigest()
     return result
 
+def codex_taste_document(text):
+    """Drop only the reviewed Claude-specific Stop handler from Taste 2.6."""
+    header, separator, body = text.removeprefix('---\n').partition('\n---\n')
+    fields, marker, hooks = header.partition('\nhooks:\n')
+    if not separator or not marker or not hooks.startswith('  Stop:\n') or '--hook claude' not in hooks:
+        raise ValueError('Unexpected Taste frontmatter. Review the pinned source.')
+    return ('---\n' + fields + separator + body).encode('utf-8')
+
+
 def validate(skill):
     if not re.fullmatch(r'[a-z0-9-]+', skill['name']):
         raise ValueError('Invalid skill name')
@@ -176,6 +185,10 @@ def main():
             if not text.startswith('---') or not re.search(r'^name:\s*[\"\']?' + re.escape(name) + r'[\"\']?\s*$', text, re.M):
                 raise ValueError('Skill frontmatter/name validation failed')
             source_hashes = inventory(cached)
+            document = None
+            if name == 'design-taste-frontend' and skill.get('repo') == 'leonxlnx/taste-skill':
+                document = codex_taste_document(text)
+                source_hashes['SKILL.md'] = hashlib.sha256(document).hexdigest()
             target = dest / name
             if target.is_symlink() or (hasattr(target, 'is_junction') and target.is_junction()):
                 raise ValueError('Refusing to replace an existing link or junction')
@@ -185,6 +198,8 @@ def main():
             with tempfile.TemporaryDirectory(prefix='.skill-stage-', dir=dest.parent) as temporary:
                 stage = Path(temporary) / name
                 shutil.copytree(cached, stage, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+                if document is not None:
+                    (stage / 'SKILL.md').write_bytes(document)
                 if inventory(stage) != source_hashes:
                     raise ValueError('Staging verification failed')
                 backup = None

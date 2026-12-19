@@ -1,13 +1,13 @@
 # 저장소 전체 관리 목록
 
-기준: 2026-11-05. 독립 스킬 **77개** = 번들 **56개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 72개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
+기준: 2026-12-20. 독립 스킬 **77개** = 번들 **56개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
 
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
 | `exec-plan` | `skills/exec-plan` | `1.0.0` |
 | `deep-interview` | `Yeachan-Heo/oh-my-codex/skills/deep-interview` | `4a0f645b898e74d381ee7d4da1ced0bf26280896` |
 | `frontend-testing-debugging` | `openai/plugins/plugins/build-web-apps/skills/frontend-testing-debugging` | `0722921d5542fc593105c27bd52630babd8b8c2a` |
-| `log-analyzer` | `skills/log-analyzer` | `3.0.0` |
+| `log-analyzer` | `skills/log-analyzer` | `3.1.0` |
 | `create-kr-patch` | `mcpads/create-retro-game-kr-patch/skills/create-kr-patch` | `4b360ab36399aea0c7dbd4ea1b5a0acec075726f` |
 | `akm-workflow` | `skills/akm-workflow` | `1.2.0` |
 | `gba-pointer-fixer` | `skills/gba-pointer-fixer` | `1.0.0` |
@@ -32,40 +32,40 @@
 | `arm7-arm946-jit-analyzer` | `skills/arm7-arm946-jit-analyzer` | `1.0.0` |
 | `v30mz-cpu-analyzer` | `skills/v30mz-cpu-analyzer` | `1.0.0` |
 | `wonderswan-hardware-analyzer` | `skills/wonderswan-hardware-analyzer` | `1.0.0` |
-| `free-llm-apis` | `skills/free-llm-apis` | `2026.11.05.1` |
-| `humanize-korean` | `skills/humanize-korean` | `2.5.4-codex.1` |
+| `free-llm-apis` | `skills/free-llm-apis` | `2026.12.20.1` |
+| `humanize-korean` | `skills/humanize-korean` | `2.5.5-codex.1` |
 | `kr-patch-qa` | `skills/kr-patch-qa` | `1.0.0` |
 | `create-kr-patch-template` | `skills/create-kr-patch-template` | `1.0.0` |
 | `emucap` | `skills/emucap` | `2026.11.05.1` |
 | `claude-automation-recommender` | `anthropics/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender` | `7e7f47e4b274a3a732a9f69cdf6f8548d21e4685` |
 | `task-observer` | `skills/task-observer` | `2026.10.18.1` |
 | `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines` | `2c606141936f1eeef17fa3043a72095b4765b9c2` |
-| `ui-ux-pro-max` | `skills/ui-ux-pro-max` | `2026.11.05.1` |
+| `ui-ux-pro-max` | `skills/ui-ux-pro-max` | `2026.12.20.1` |
 | `agent-browser` | `skills/agent-browser` | `2026.11.05.1` |
-| `design-taste-frontend` | `leonxlnx/taste-skill/skills/taste-skill` | `f578e23218be09ffd5b70debbfdec9fe8286d310` |
-| `find-skills` | `vercel-labs/skills/skills/find-skills` | `a80e4c9d12d607631249d4d7d059f835d4b2f13a` |
+| `design-taste-frontend` | `leonxlnx/taste-skill/skills/taste-skill` | `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb` |
+| `find-skills` | `vercel-labs/skills/skills/find-skills` | `97dc068369c333513f644050f39315cb745d73d4` |
 | `mcp-builder` | `anthropics/skills/skills/mcp-builder` | `ca45fc496a3436251f191354091d557da31c15b5` |
-| `frontend-design` | `anthropics/skills/skills/frontend-design` | `ca45fc496a3436251f191354091d557da31c15b5` |
+| `frontend-design` | `anthropics/skills/skills/frontend-design` | `dbd4588f9e1033efb41dad4bef2f7947c8993d44` |
 | `firecrawl-build-interact` | `skills/firecrawl-build-interact` | `2026.10.18.1` |
 | `firecrawl-build-onboarding` | `skills/firecrawl-build-onboarding` | `2026.10.18.1` |
 | `firecrawl-build-scrape` | `skills/firecrawl-build-scrape` | `2026.10.18.1` |
 | `firecrawl-build-search` | `skills/firecrawl-build-search` | `2026.10.18.1` |
 | `firecrawl-build` | `skills/firecrawl-build` | `2026.10.18.1` |
-| `remotion-best-practices` | `remotion-dev/skills/skills/remotion-best-practices` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-captions` | `remotion-dev/skills/skills/remotion-captions` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-create` | `remotion-dev/skills/skills/remotion-create` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-docs` | `remotion-dev/skills/skills/remotion-docs` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-interactivity` | `remotion-dev/skills/skills/remotion-interactivity` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-maps` | `remotion-dev/skills/skills/remotion-maps` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-markup` | `remotion-dev/skills/skills/remotion-markup` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-multimedia` | `remotion-dev/skills/skills/remotion-multimedia` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-render` | `remotion-dev/skills/skills/remotion-render` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-saas` | `remotion-dev/skills/skills/remotion-saas` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-studio` | `remotion-dev/skills/skills/remotion-studio` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `remotion-upgrade` | `remotion-dev/skills/skills/remotion-upgrade` | `95b307d6c8b2de01548b5c8f8a1e396c18c83bbd` |
-| `headroom` | `skills/headroom` | `2026.10.18.1` |
-| `graphify` | `skills/graphify` | `2026.12.14.1` |
-| `yt-dlp` | `skills/yt-dlp` | `2026.10.18.1` |
+| `remotion-best-practices` | `remotion-dev/skills/skills/remotion-best-practices` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-captions` | `remotion-dev/skills/skills/remotion-captions` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-create` | `remotion-dev/skills/skills/remotion-create` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-docs` | `remotion-dev/skills/skills/remotion-docs` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-interactivity` | `remotion-dev/skills/skills/remotion-interactivity` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-maps` | `remotion-dev/skills/skills/remotion-maps` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-markup` | `remotion-dev/skills/skills/remotion-markup` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-multimedia` | `remotion-dev/skills/skills/remotion-multimedia` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-render` | `remotion-dev/skills/skills/remotion-render` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-saas` | `remotion-dev/skills/skills/remotion-saas` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-studio` | `remotion-dev/skills/skills/remotion-studio` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-upgrade` | `remotion-dev/skills/skills/remotion-upgrade` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `headroom` | `skills/headroom` | `2026.12.20.1` |
+| `graphify` | `skills/graphify` | `2026.12.20.1` |
+| `yt-dlp` | `skills/yt-dlp` | `2026.12.20.1` |
 | `whisper` | `skills/whisper` | `2026.10.18.1` |
 | `ffmpeg-local` | `skills/ffmpeg-local` | `2026.10.18.1` |
 

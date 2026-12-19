@@ -47,7 +47,7 @@ class ConfigureTests(unittest.TestCase):
             home = Path(tmp)
             version = config.read_lock()['bootstrap']['node']['version']
             node = home / f'toolchains/node-v{version}-win-x64/node.exe'
-            entry = home / 'toolchains/ai-work-skills-npm/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'
+            entry = home / 'toolchains/ai-work-skills-npm/node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js'
             for path in (node, entry):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.touch()

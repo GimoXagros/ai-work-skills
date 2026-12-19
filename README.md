@@ -9,7 +9,9 @@
 
 **77개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 56개와 고정 upstream 21개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
 
-공식 플러그인 5개·GSD 생성 스킬 72개·실행 도구는 별도 카탈로그로 함께 관리합니다. [외부 통합 설치와 23개 요청별 결과](docs/INTEGRATIONS.md)를 확인하세요.
+[Windows 독립 CLI 설치와 훅 승인](docs/CODEX_WINDOWS.md) · [자동 훅 12개 실행 기록](docs/HOOK_VERIFICATION_2026-12-20.md)
+
+공식 플러그인 5개·GSD 생성 스킬 73개·실행 도구는 별도 카탈로그로 함께 관리합니다. [외부 통합 설치와 23개 요청별 결과](docs/INTEGRATIONS.md)를 확인하세요.
 
 다른 PC에서의 훅 의존성 설치, Claude-Mem·Headroom·Firecrawl·Whisper 설정과 사용자 신뢰 승인은 [추가 설정 안내](docs/ACTIVATION.md)에 정리했습니다.
 
@@ -40,7 +42,7 @@
 
 `create-plan`은 설치하지 않습니다. 짧은 계획은 Codex 내장 `/plan`, 장기 다단계 작업은 `exec-plan`을 사용합니다.
 외부 OMX용 `code-review`도 설치하지 않습니다. 현재 Codex의 전용 `/review` 기능으로 대체합니다.
-`log-analyzer v3.0.0`은 근거 중심의 정상/실패 로그 비교, 최초 차이 추적, signature 보조 분류와 여러 로그·실행 비교를 지원하는 분석 지침입니다. 에뮬레이터와 일반 build/test/runtime 로그에 사용하며 MCP·외부 LLM·고정 로그 형식을 요구하지 않습니다.
+`log-analyzer v3.1.0`은 근거 중심의 정상/실패 로그 비교, 최초 차이 추적, signature 보조 분류와 여러 로그·실행 비교를 지원하는 분석 지침입니다. 에뮬레이터와 일반 build/test/runtime 로그에 사용하며 MCP·외부 LLM·고정 로그 형식을 요구하지 않습니다.
 
 ## 설치
 
@@ -55,7 +57,7 @@ python setup_tools.py
 python setup_integrations.py --install --plugins --user-path
 ```
 
-77개 스킬 구성은 기본 브랜치 `main`에서 제공합니다. 최신 배포 내용은 [v2026.12.14.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.14.1)와 [배포 기록](RELEASE_NOTES_v2026.12.14.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
+77개 스킬 구성은 기본 브랜치 `main`에서 제공합니다. 최신 배포 내용은 [v2026.12.20.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1)와 [배포 기록](RELEASE_NOTES_v2026.12.20.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
 `setup_tools.py`는 글리프 생성에 필요한 Pillow와 fontTools를 저장소의 `.venv`에 설치합니다.
@@ -116,7 +118,7 @@ python setup_tools.py
 직접 제작한 스킬은 OpenAI 또는 외부 프로젝트의 공식 배포물로 표시하지 않습니다.
 
 
-`humanize-korean`은 epoko77-ai/im-not-ai v2.5.4의 MIT 원본을 Codex용 독립 복사 번들로 제공합니다. 한국어 의미·수치·인용을 보존하며 진단, 윤문, 변경률 및 보존 검사를 실행합니다. Python 표준 라이브러리만 사용하며 `$humanize-korean`으로 호출할 수 있습니다.
+`humanize-korean`은 epoko77-ai/im-not-ai 2.5.5 코드 기준의 MIT 원본을 Codex용 독립 복사 번들로 제공합니다. 한국어 의미·수치·인용을 보존하며 진단, 윤문, 변경률 및 보존 검사를 실행합니다. Python 표준 라이브러리만 사용하며 `$humanize-korean`으로 호출할 수 있습니다.
 
 새 3개는 고정 원본 안내에 연결하는 Codex용 번들 스킬입니다. kr-patch-qa의 상세 QA 표준은 사용 시 원본에서 읽으며, 템플릿 파일과 emucap MCP·에뮬레이터 설치는 해당 작업을 요청할 때 수행합니다. 스킬 설치만으로 런타임 설치나 게임 검증을 완료하지 않습니다.
 

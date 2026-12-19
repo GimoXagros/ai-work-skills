@@ -71,6 +71,19 @@ Compare known-good run1/run2/run3 and candidate run1/run2/run3 where provided, u
 
 Merge chronologically only when timezone, clock domain, precision and skew support it. Preserve per-file order, source locations and simultaneous-time ties; coarse timestamps cannot order events within a tick. Apply clock offsets only with synchronization evidence, documenting offset, uncertainty and original time. For weak clock anchors label the view “merged approximately”; otherwise keep separate lanes labelled “ordering uncertain”. Never assign times to timestamp-free records or sort guest cycles against host wall time. Reset/wrap creates a new clock segment unless evidence connects it.
 
+### Codex hook diagnosis
+
+Treat enabled, trusted, dispatched and completed as separate observations. Query hooks/list
+from a fresh process. Group by hook key and source, then pair hook/started and hook/completed
+using the run ID. Count distinct handlers, not repeated invocations. A successful model
+reply can coexist with failed hooks. Record missing terminal events as unknown.
+
+For a CLI provisioning failure, compare the same read-only action under the same sandbox
+with and without inherited desktop runtime bindings in a child process. Preserve approval
+policy and trust records. For SubagentStart require a real child result. For PostCompact
+require completed compaction and a follow-up recall check. Label synthetic payloads separately.
+Use a disposable thread and redact personal paths, prompts and secrets from shared evidence.
+
 ## Normalization Rules
 
 Default to retaining values. Normalize only identified volatile fields with an explicit, deterministic ordered rule list, scope and reason; apply the same list to all compared runs. Record rule IDs, affected fields/counts and an original→normalized example after redaction.

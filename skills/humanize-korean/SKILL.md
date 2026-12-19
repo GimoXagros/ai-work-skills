@@ -34,7 +34,7 @@ python -X utf8 "${SKILL_ROOT}/scripts/prepare_monolith_input.py" --run-dir "$RUN
 ```
 
 6. `00_metrics.json`의 `route_hint`를 읽는다. `--strict`, `정밀 모드`, `정밀하게`, `제대로`는 heavy로, `가볍게`, `빠르게만`은 light로 덮어쓴다. 힌트가 없으면 standard다.
-7. 사용자에게 `humanize-korean v2.5.4-codex — 경로: ROUTE (SOURCE) / run_id: RUN_ID` 한 줄을 알리고 계속 작업한다.
+7. 사용자에게 `humanize-korean v2.5.5-codex — 경로: ROUTE (SOURCE) / run_id: RUN_ID` 한 줄을 알리고 계속 작업한다.
 
 ## 역할 실행 계약
 
@@ -95,7 +95,7 @@ python -X utf8 "${SKILL_ROOT}/scripts/lexical_layer.py" restore --before "$RUN_D
 ```
 
 1. 서법 복원: 유보·당위 표지가 사라진 문장만 원문 문장으로 되돌린다.
-2. C-11 역주입 제거: 윤문이 새로 쓴 문장에서만 연결어미 뒤 쉼표를 걷어낸다. standard·heavy에서 `02_diagnosis.md`가 C-11을 지목했을 때만 `--all`을 붙인다. 진단이 없는 light에서는 쓰지 않는다.
+2. C-11 역주입 제거: 원문과 같은 문장은 보존한다. 고친 문장에서도 원문에 같은 어절과 쉼표가 있으면 원래 횟수만큼 남기고 새로 생긴 연결어미 쉼표만 걷어낸다. standard·heavy에서 `02_diagnosis.md`가 C-11을 지목했을 때만 `--all`을 붙인다. 진단이 없는 light에서는 쓰지 않는다.
 3. 어휘 주입 복원: 원문 문서에 없던 '바꿈 우선' 낱말(`references/lexicon.json`의 `restore: true`)이 새로 생긴 문장만 원문 문장으로 되돌린다.
 
 되돌린 문장의 AI 티도 함께 돌아온다(의미 보존 우선). 복원·보류 건수는 summary 블록과 결과 보고에 적는다.

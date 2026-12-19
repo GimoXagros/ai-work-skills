@@ -1,6 +1,6 @@
 # Provider APIs - Setup Guides
 
-> Setup starting points, reviewed 2026-10-11. Provider UI, endpoints, permission labels and free-tier eligibility must be verified against current official documentation before use. No provider API was called during this repository update.
+> Setup starting points, verify before use. Provider UI, endpoints, permission labels and free-tier eligibility must be verified against current official documentation before use. No provider API was called during this repository update.
 
 APIs run by the companies that train or fine-tune the models themselves.
 
@@ -156,3 +156,12 @@ Set `LLM_API_KEY` locally from your provider key and `LLM_MODEL` from its curren
 ```bash
 export ZHIPU_API_KEY="your-key-here"
 ```
+
+## Upstream registration links (2026-12-20)
+
+Check eligibility and billing terms at the official site before signing up.
+
+- Aion Labs 🇮🇱 — https://www.aionlabs.ai/app/api-keys/
+- Cohere 🇨🇦 — https://dashboard.cohere.com/api-keys
+- Google Gemini 🇺🇸 — https://aistudio.google.com/app/apikey
+- Z AI (Zhipu AI) 🇨🇳 — https://open.bigmodel.cn/usercenter/apikeys

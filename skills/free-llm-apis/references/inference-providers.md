@@ -1,6 +1,6 @@
 # Inference Providers - Setup Guides
 
-> Setup starting points, reviewed 2026-10-11. Provider UI, endpoints, permission labels and free-tier eligibility must be verified against current official documentation before use. No provider API was called during this repository update.
+> Setup starting points, verify before use. Provider UI, endpoints, permission labels and free-tier eligibility must be verified against current official documentation before use. No provider API was called during this repository update.
 
 Third-party platforms that host open-weight models from various sources.
 
@@ -349,3 +349,23 @@ export HF_TOKEN="your-token-here"
 ## Gonka Broker — upstream catalog addition
 
 The upstream catalog added Gonka Broker as an inference provider. Its current free eligibility, endpoint, model list and account terms were not independently verified in this update. Consult the provider’s official documentation before recommending it or producing runnable setup instructions; do not assume free access.
+
+## Upstream registration links (2026-12-20)
+
+Check eligibility and billing terms at the official site before signing up.
+
+- AxForge 🇮🇪 — https://console.axforge.ai/
+- CLōD 🇨🇦 — https://app.clod.io
+- Cloudflare Workers AI 🇺🇸 — https://dash.cloudflare.com/profile/api-tokens
+- Gonka Broker 🇺🇸 — https://app.gonkabroker.com/signup
+- Groq 🇺🇸 — https://console.groq.com/keys
+- Inpherio 🇬🇧 — https://inpherio.co.uk/register
+- Kilo Code 🇺🇸 — https://app.kilo.ai/profile
+- LLM7.io 🇬🇧 — https://token.llm7.io
+- ModelScope 🇨🇳 — https://modelscope.cn/my/myaccesstoken
+- NVIDIA NIM 🇺🇸 — https://build.nvidia.com/explore/discover
+- OpenRouter 🇺🇸 — https://openrouter.ai/keys
+- OVHcloud AI Endpoints 🇫🇷 — https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+- Runcrate 🇺🇸 — https://www.runcrate.ai/dashboard/api-keys
+- SiliconFlow 🇨🇳 — https://cloud.siliconflow.cn/account/ak
+- Vaaya 🇺🇸 — https://vaaya.ai/free-llm-api/key

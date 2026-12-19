@@ -11,4 +11,4 @@ Run `yt-dlp --version` and inspect `yt-dlp --help`. Inspect formats with `yt-dlp
 
 Run `python setup_integrations.py --install` from the ai-work-skills checkout, then load the generated toolchain environment as documented in `docs/INTEGRATIONS.md`. Use the installed CLI help as the version-specific interface.
 
-This is an independently authored Codex routing skill. Upstream: https://github.com/yt-dlp/yt-dlp/tree/897341241f2bfb2439fe0367f4c7c9ccd29a3828. Runtime version and source audit pin are recorded separately in `integrations-lock.json`. Follow the host tool policy and user instructions.
+This is an independently authored Codex routing skill. Upstream: https://github.com/yt-dlp/yt-dlp/tree/5069ada7332af7fa0f9ac3c770f402489621cbd7. Runtime version and source audit pin are recorded separately in `integrations-lock.json`. Follow the host tool policy and user instructions.

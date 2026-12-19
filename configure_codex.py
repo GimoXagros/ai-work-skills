@@ -60,7 +60,10 @@ def configure(home, codex):
     lock = read_lock()
     toolchains = home / 'toolchains'
     node = toolchains / ('node-v' + lock['bootstrap']['node']['version'] + '-win-x64/node.exe')
-    entry = toolchains / 'ai-work-skills-npm/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'
+    package = toolchains / 'ai-work-skills-npm/node_modules/chrome-devtools-mcp'
+    entry = package / 'out/Default/gen/src/bin/chrome-devtools-mcp.js'
+    if not entry.is_file():
+        entry = package / 'build/src/bin/chrome-devtools-mcp.js'
     for path in (node, entry):
         if not path.is_file():
             raise FileNotFoundError('Run setup_integrations.py --install first: ' + str(path))

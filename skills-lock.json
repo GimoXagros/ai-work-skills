@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-14",
+  "checked_at": "2026-12-20",
   "skills": [
     {
       "name": "exec-plan",
@@ -35,7 +35,7 @@
       "source": "bundled",
       "path": "skills/log-analyzer",
       "status": "custom",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "note": "Portable evidence-first log analysis with baseline comparison, first-divergence workflows, signature-guided triage, multi-log/multi-run correlation and emulator regression routing; no mandatory external runtime."
     },
     {
@@ -271,10 +271,10 @@
       "path": "skills/free-llm-apis",
       "status": "adapted",
       "upstream_repo": "mnfst/awesome-free-llm-apis",
-      "upstream_ref": "095e35e10f33d7ba32ebb86e1dd0ff604dea9c1a",
+      "upstream_ref": "bf201c51ade2300107bc46f136bb68386a585a26",
       "license": "CC0-1.0",
       "note": "Upstream catalog reviewed 2026-10-25; Gonka Broker added as an unverified candidate. Live official pricing/model checks remain required; no provider API called.",
-      "version": "2026.11.05.1"
+      "version": "2026.12.20.1"
     },
     {
       "name": "humanize-korean",
@@ -282,9 +282,9 @@
       "source": "bundled",
       "path": "skills/humanize-korean",
       "status": "adapted",
-      "version": "2.5.4-codex.1",
+      "version": "2.5.5-codex.1",
       "upstream_repo": "epoko77-ai/im-not-ai",
-      "upstream_ref": "06e8c3d63007343b04bc2640420b551dce3d27c0",
+      "upstream_ref": "2b38e63cbb48ac23d2909bce6d8206e214f90b20",
       "license": "MIT",
       "note": "Self-contained Codex bundle: materialized references, shared runtime scripts, portable reference lookup and Windows Python invocation; upstream meaning-preservation gates retained."
     },
@@ -354,9 +354,9 @@
       "source": "bundled",
       "path": "skills/ui-ux-pro-max",
       "status": "adapted",
-      "version": "2026.11.05.1",
+      "version": "2026.12.20.1",
       "upstream_repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "upstream_ref": "ccce51cba388476d4f403091ddb91636d5cd9fed",
+      "upstream_ref": "8e8e3f93225267bf1e3fc11809c111a8e289f943",
       "note": "Codex portability adaptation; source attribution and scope retained."
     },
     {
@@ -374,15 +374,16 @@
       "name": "design-taste-frontend",
       "repo": "leonxlnx/taste-skill",
       "path": "skills/taste-skill",
-      "ref": "f578e23218be09ffd5b70debbfdec9fe8286d310",
+      "ref": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
       "requested_name": "design-taste-frontend",
-      "status": "current"
+      "status": "current",
+      "note": "Taste 2.6. Omit the Claude-only shell Stop hook from Codex frontmatter. Manual checks remain available."
     },
     {
       "name": "find-skills",
       "repo": "vercel-labs/skills",
       "path": "skills/find-skills",
-      "ref": "a80e4c9d12d607631249d4d7d059f835d4b2f13a",
+      "ref": "97dc068369c333513f644050f39315cb745d73d4",
       "requested_name": "find-skills",
       "status": "current"
     },
@@ -461,7 +462,7 @@
       "name": "remotion-best-practices",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-best-practices",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-best-practices",
       "status": "current"
     },
@@ -469,7 +470,7 @@
       "name": "remotion-captions",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-captions",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-captions",
       "status": "current"
     },
@@ -477,7 +478,7 @@
       "name": "remotion-create",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-create",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-create",
       "status": "current"
     },
@@ -485,7 +486,7 @@
       "name": "remotion-docs",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-docs",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-docs",
       "status": "current"
     },
@@ -493,7 +494,7 @@
       "name": "remotion-interactivity",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-interactivity",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-interactivity",
       "status": "current"
     },
@@ -501,7 +502,7 @@
       "name": "remotion-maps",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-maps",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-maps",
       "status": "current"
     },
@@ -509,7 +510,7 @@
       "name": "remotion-markup",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-markup",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-markup",
       "status": "current"
     },
@@ -517,7 +518,7 @@
       "name": "remotion-multimedia",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-multimedia",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-multimedia",
       "status": "current"
     },
@@ -525,7 +526,7 @@
       "name": "remotion-render",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-render",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-render",
       "status": "current"
     },
@@ -533,7 +534,7 @@
       "name": "remotion-saas",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-saas",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-saas",
       "status": "current"
     },
@@ -541,7 +542,7 @@
       "name": "remotion-studio",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-studio",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-studio",
       "status": "current"
     },
@@ -549,7 +550,7 @@
       "name": "remotion-upgrade",
       "repo": "remotion-dev/skills",
       "path": "skills/remotion-upgrade",
-      "ref": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "requested_name": "remotion-upgrade",
       "status": "current"
     },
@@ -559,9 +560,9 @@
       "source": "bundled",
       "path": "skills/headroom",
       "status": "custom",
-      "version": "2026.10.18.1",
+      "version": "2026.12.20.1",
       "upstream_repo": "headroomlabs-ai/headroom",
-      "upstream_ref": "fbf7bc3278c11975299b9bd0a2ecf200dfd25a05",
+      "upstream_ref": "af6d75592d3ebf090f50c09d621efabb9b0f5ff0",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
     },
     {
@@ -570,9 +571,9 @@
       "source": "bundled",
       "path": "skills/graphify",
       "status": "custom",
-      "version": "2026.12.14.1",
+      "version": "2026.12.20.1",
       "upstream_repo": "Graphify-Labs/graphify",
-      "upstream_ref": "8eb5e25e13da200fd8bef51aa07a45626f690acc",
+      "upstream_ref": "05849b4d4fca94a4cba8b70501346720246106ed",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
     },
     {
@@ -581,9 +582,9 @@
       "source": "bundled",
       "path": "skills/yt-dlp",
       "status": "custom",
-      "version": "2026.10.18.1",
+      "version": "2026.12.20.1",
       "upstream_repo": "yt-dlp/yt-dlp",
-      "upstream_ref": "897341241f2bfb2439fe0367f4c7c9ccd29a3828",
+      "upstream_ref": "5069ada7332af7fa0f9ac3c770f402489621cbd7",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
     },
     {
