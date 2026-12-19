@@ -24,7 +24,7 @@ Codex의 파일·셸·협업 에이전트 기능으로 진단, 겨냥 윤문, �
 SKILL_ROOT="$(cd -P "<이 SKILL.md가 있는 실제 디렉터리>" && pwd)"
 ```
 
-2. `${SKILL_ROOT}/references/quick-rules.md`를 읽는다. standard/heavy에서는 `diagnosis-rules.md`도 읽게 한다.
+2. `${SKILL_ROOT}/references/quick-rules.md`를 읽는다. standard/heavy에서는 `diagnosis-rules.md`도 읽게 한다. C-11은 예시보다 입력에 표시된 밀도 판정을 우선한다. 800자에 연결어미 쉼표 3개는 1,000자당 3.75개이므로 보존한다.
 3. 사용자 입력을 cwd의 `_workspace/YYYY-MM-DD-NNN-TAG/01_input.txt`에 저장한다. 당일 표지 파일을 검색해 다음 NNN을 선택하고, run 시작 때 `python -X utf8 -c "import secrets;print(secrets.token_hex(2))"`로 TAG를 한 번 생성해 끝까지 재사용한다. 동시 세션이 같은 NNN을 선택해도 원문을 덮어쓰지 않게 한다.
 4. 첫 300자로 장르를 추정한다. 사용자 지정이 우선이다. 실행 키는 칼럼=`column`, 리포트=`report`, 블로그=`blog`, 공적·기타=`essay`, 학술 초록=`abstract`다.
 5. 다음을 실행한다. 스크립트는 항상 `${SKILL_ROOT}/scripts/...` 절대경로로 부르고, 데이터 경로는 cwd 기준으로 유지한다. 경로에 공백이 있을 수 있으므로 인자를 따옴표로 감싼다.

@@ -289,7 +289,8 @@ def c11_comma_density(text: str) -> dict:
     except Exception:  # noqa: BLE001 — 표시용 보조 지표, 실패해도 윤문은 진행
         return {}
     chars = len(text)
-    return {"count": n, "chars": chars, "per_1k": round(n / chars * 1000, 2) if chars else 0.0}
+    return {"count": n, "chars": chars, "per_1k": n * 1000 / chars if chars else 0.0,
+            "meets_threshold": chars > 0 and n * 1000 >= 4 * chars}
 
 
 def compute_route_hint(metrics_obj: dict) -> dict:
@@ -482,9 +483,9 @@ def _render_block(metrics_obj: dict) -> str:
     lines.append(row("comma_segment_length", "{:.2f}"))
     c11 = metrics_obj.get("c11_comma")
     if c11:
+        verdict = "C-11 기준 충족" if c11["meets_threshold"] else "C-11 기준 미달, 원문 쉼표 보존"
         lines.append(
-            f"- c11_comma_per_1k: {c11['per_1k']:.1f}  (연결어미 쉼표 {c11['count']}개 / {c11['chars']:,}자 — "
-            f"4.0 이상일 때만 C-11 발동, 미만이면 필자의 쉼표라 보존)"
+            f"- c11_comma_per_1k: {c11['per_1k']:.8g}  (연결어미 쉼표 {c11['count']}개 / {c11['chars']:,}자 — {verdict})"
         )
 
     pivot_suffix = f"  (lexicon 매치: {', '.join(repr(p) for p in pivots)})" if pivots else ""
