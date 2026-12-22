@@ -97,7 +97,11 @@ def main():
     parser.add_argument('--skill', action='append', help='Install only this name; repeatable')
     parser.add_argument('--offline', action='store_true', help='Use already downloaded .cache content')
     parser.add_argument('--list', action='store_true')
+    parser.add_argument('--startup-upskill', action='store_true', help='Opt in to the Windows daily first-Codex-session Upskill hook')
+    parser.add_argument('--confirm-local-only', action='store_true', help='Confirm the previous automatic Upskill will be disabled before trusting the new hook')
     args = parser.parse_args()
+    if args.startup_upskill and (args.list or os.name != 'nt' or not args.confirm_local_only):
+        parser.error('--startup-upskill requires Windows, --confirm-local-only, and a real installation (not --list)')
     manifest = json.loads((ROOT / 'skills-lock.json').read_text(encoding='utf-8'))
     skills = manifest['skills']
     retired = manifest.get('retired_skills', [])
@@ -221,6 +225,8 @@ def main():
     print('Skills are available on the next Codex turn; reopen a task if discovery has not refreshed.')
     if failed:
         raise SystemExit(1)
+    if args.startup_upskill:
+        subprocess.run([sys.executable, str(ROOT / 'setup_upskill.py'), '--install', '--confirm-local-only'], check=True)
 
 if __name__ == '__main__':
     main()
