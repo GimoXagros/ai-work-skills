@@ -24,7 +24,7 @@ NEW = {
 }
 ADDED_AFTER_EMULATOR = {'free-llm-apis', 'humanize-korean', 'kr-patch-qa', 'create-kr-patch-template', 'emucap'}
 ADDED_AFTER_EMULATOR |= {
-    'claude-automation-recommender', 'task-observer', 'karpathy-guidelines',
+    'claude-automation-recommender', 'task-observer', 'improve-system', 'karpathy-guidelines',
     'ui-ux-pro-max', 'agent-browser', 'design-taste-frontend', 'find-skills',
     'mcp-builder', 'frontend-design', 'firecrawl-build', 'firecrawl-build-interact',
     'firecrawl-build-onboarding', 'firecrawl-build-scrape', 'firecrawl-build-search',

@@ -4,10 +4,10 @@
   <img src="logo.png" alt="AI Work Skills logo" width="560">
 </p>
 
-현재 Codex 환경에서 사용하는 **77개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
-매니페스트 검토일은 **2026-11-05**이며, 전체 판정과 제한 사항은 [REVIEW.md](REVIEW.md)에 정리되어 있습니다.
+현재 Codex 환경에서 사용하는 **78개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
+매니페스트 갱신일은 **2026-12-23**이며, 전체 판정과 제한 사항은 [REVIEW.md](REVIEW.md)에 정리되어 있습니다.
 
-**77개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 56개와 고정 upstream 21개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
+**78개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 57개와 고정 upstream 21개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
 
 [Windows 독립 CLI 설치와 훅 승인](docs/CODEX_WINDOWS.md) · [자동 훅 12개 실행 기록](docs/HOOK_VERIFICATION_2026-12-20.md)
 
@@ -33,7 +33,7 @@
 | GameYob | `sgb-host-debugger`, `gb-link-nifi-debugger` |
 | GBARunner3 | `arm7-arm946-jit-analyzer` |
 | NitroSwan | `v30mz-cpu-analyzer`, `wonderswan-hardware-analyzer` |
-| 자동화·작업 관찰 | `claude-automation-recommender`, `task-observer`, `karpathy-guidelines`, `find-skills`, `mcp-builder` |
+| 자동화·작업 관찰 | `claude-automation-recommender`, `task-observer`, `improve-system`, `karpathy-guidelines`, `find-skills`, `mcp-builder` |
 | UI·브라우저 | `ui-ux-pro-max`, `agent-browser`, `design-taste-frontend`, `frontend-design` |
 | 웹 수집 개발 | `firecrawl-build-interact`, `firecrawl-build-onboarding`, `firecrawl-build-scrape`, `firecrawl-build-search`, `firecrawl-build` |
 | Remotion | `remotion-best-practices`, `remotion-captions`, `remotion-create`, `remotion-docs`, `remotion-interactivity`, `remotion-maps`, `remotion-markup`, `remotion-multimedia`, `remotion-render`, `remotion-saas`, `remotion-studio`, `remotion-upgrade` |
@@ -43,6 +43,10 @@
 `create-plan`은 설치하지 않습니다. 짧은 계획은 Codex 내장 `/plan`, 장기 다단계 작업은 `exec-plan`을 사용합니다.
 외부 OMX용 `code-review`도 설치하지 않습니다. 현재 Codex의 전용 `/review` 기능으로 대체합니다.
 `log-analyzer v3.1.0`은 근거 중심의 정상/실패 로그 비교, 최초 차이 추적, signature 보조 분류와 여러 로그·실행 비교를 지원하는 분석 지침입니다. 에뮬레이터와 일반 build/test/runtime 로그에 사용하며 MCP·외부 LLM·고정 로그 형식을 요구하지 않습니다.
+
+## 반복 업무 개선
+
+`$improve-system`으로 허가된 사용자 메시지·익명화된 작업 기록의 반복 패턴을 분석하고, 개선 후보·검증 방법·되돌리기 기준을 제안합니다. `task-observer`는 단일 작업 회고에 사용합니다. 승인된 변경만 적용하며 저장된 전체 대화나 비공개 기록을 자동 수집하거나 새로운 예약을 만들지 않습니다. 선택 설치: `python install.py --skill improve-system`.
 
 ## 설치
 
@@ -57,7 +61,7 @@ python setup_tools.py
 python setup_integrations.py --install --plugins --user-path
 ```
 
-77개 스킬 구성은 기본 브랜치 `main`에서 제공합니다. 최신 배포 내용은 [v2026.12.20.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1)와 [배포 기록](RELEASE_NOTES_v2026.12.20.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
+78개 스킬 구성은 기본 브랜치 `main`에서 제공합니다. 직전 태그 배포 내용은 [v2026.12.20.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1)와 [배포 기록](RELEASE_NOTES_v2026.12.20.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
 `setup_tools.py`는 글리프 생성에 필요한 Pillow와 fontTools를 저장소의 `.venv`에 설치합니다.

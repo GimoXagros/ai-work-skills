@@ -1,6 +1,6 @@
 # 저장소 전체 관리 목록
 
-기준: 2026-12-20. 독립 스킬 **77개** = 번들 **56개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
+기준: 2026-12-23. 독립 스킬 **78개** = 번들 **57개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
 
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
@@ -39,6 +39,7 @@
 | `emucap` | `skills/emucap` | `2026.11.05.1` |
 | `claude-automation-recommender` | `anthropics/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender` | `7e7f47e4b274a3a732a9f69cdf6f8548d21e4685` |
 | `task-observer` | `skills/task-observer` | `2026.10.18.1` |
+| `improve-system` | `skills/improve-system` | `1.0.0` |
 | `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines` | `2c606141936f1eeef17fa3043a72095b4765b9c2` |
 | `ui-ux-pro-max` | `skills/ui-ux-pro-max` | `2026.12.20.1` |
 | `agent-browser` | `skills/agent-browser` | `2026.11.05.1` |

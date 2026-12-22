@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-23",
   "skills": [
     {
       "name": "exec-plan",
@@ -339,6 +339,15 @@
       "upstream_repo": "iamneilroberts/claude-skills",
       "upstream_ref": "947953f2a0664ac95996a4c7b35794a7cc8fc93a",
       "note": "Codex portability adaptation; source attribution and scope retained."
+    },
+    {
+      "name": "improve-system",
+      "requested_name": "improve-system",
+      "source": "bundled",
+      "path": "skills/improve-system",
+      "status": "custom",
+      "version": "1.0.0",
+      "note": "Permissioned cross-task user-message review, independent-case counting, approval-gated changes and regression verification; no automatic history scanning or configuration edits."
     },
     {
       "name": "karpathy-guidelines",
