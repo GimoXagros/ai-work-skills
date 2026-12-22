@@ -26,7 +26,7 @@ ECC의 콘텐츠·브랜드·SNS 관련 스킬은 플러그인 제공 기능입�
 
 ## 설치와 개인 자료
 
-기본 `python -X utf8 install.py`는 활성 77개를 관리합니다. SNS 전체만 선택하려면:
+기본 `python -X utf8 install.py`는 활성 78개를 관리합니다. SNS 전체만 선택하려면:
 
 ```powershell
 python -X utf8 install.py --skill ig-profile --skill ig-audit --skill ig-viral --skill ig-plan --skill ig-reel --skill ig-caption --skill ig-carousel --skill ig-story --skill ig-comment --skill ig-reply --skill ig-dm --skill ig-repurpose --skill ig-human
