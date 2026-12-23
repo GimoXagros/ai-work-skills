@@ -14,17 +14,36 @@ $localCLI = "$env:USERPROFILE\.codex\toolchains\ai-work-skills-cli\Codex-Local.c
 & $localCLI --version
 ```
 
-설치기는 전용 폴더에 무결성 값이 고정된 Codex CLI 0.179.0을 설치합니다. 새 PowerShell에서는 환경 파일과 `$localCLI` 변수를 다시 불러옵니다. 기존 앱의 CLI가 없는 PC에서도 플러그인 설치에 이 실행 파일을 사용할 수 있도록 아래 명령으로 현재 창에서만 경로를 지정합니다.
+설치기는 전용 폴더에 무결성 값이 고정된 Codex CLI 0.180.0을 설치합니다. 새 PowerShell에서는 환경 파일과 `$localCLI` 변수를 다시 불러옵니다. 기존 앱의 CLI가 없는 PC에서도 플러그인 설치에 이 실행 파일을 사용할 수 있도록 아래 명령으로 현재 창에서만 경로를 지정합니다.
 
 ```powershell
 $cliDir = Split-Path $localCLI
-$cliBin = Get-ChildItem $cliDir -Filter codex.exe -Recurse | Where-Object { $_.Directory.Name -eq 'bin' } | Select-Object -First 1
-if (!$cliBin) { throw 'Codex CLI 설치를 확인하세요.' }
+$digest = (Get-FileHash ./tools/cli/package-lock.json -Algorithm SHA256).Hash.Substring(0, 16).ToLowerInvariant()
+$cliBin = Get-Item (Join-Path $cliDir "$digest/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe") -ErrorAction Stop
 $env:Path = $cliBin.DirectoryName + ';' + $env:Path
 & $localCLI login status
 ```
 
 로그인이 필요하면 `& $localCLI login`을 실행합니다. 기존 PC의 인증 파일이나 훅 신뢰 기록을 복사하지 않습니다.
+
+## 기존 PC에서 독립 CLI만 업데이트
+
+이 체크아웃의 루트에서 아래 명령을 실행합니다. 기존 버전 폴더는 보존되며 새 창에서 `Codex-Local.cmd`를 사용하면 0.180.0이 실행됩니다. 이미 실행 중인 프로세스와 앱 내장 CLI는 별도로 관리됩니다.
+
+```powershell
+python -X utf8 setup_local_cli.py
+$localCLI = "$env:USERPROFILE\.codex\toolchains\ai-work-skills-cli\Codex-Local.cmd"
+& $localCLI --version
+python -X utf8 verify_hook_trust.py
+```
+
+[첫 세션 Upskill](UPSKILL_STARTUP.md)을 사용 중이면 훅 명령에 이전 CLI의 절대 경로가 남을 수 있습니다. 기본 프로필은 기존 예약이 중지된 것을 확인한 뒤 `python -X utf8 setup_upskill.py --install --confirm-local-only`로 갱신합니다. 별도로 수정한 프로필은 기존 실행기와 프롬프트를 보존한 채 CLI 경로만 갱신하세요. 변경된 명령을 새 CLI의 `/hooks`에서 검토·승인하고 다시 신뢰 상태를 확인합니다. 이미 완료된 당일 보고서는 유지됩니다.
+
+### 2026-12-24 Windows x64 검증 결과
+
+- 독립 CLI 0.180.0의 새 프로세스에서 관리 스킬 80개를 모두 발견했습니다. 로드 오류는 없었고 ECC·Ponytail·Superpowers·HyperFrames·Claude-Mem 플러그인 5개가 활성화됐습니다. 각 스킬의 개별 기능 전체는 검증 범위에서 제외했습니다.
+- 기존 동기 훅 12개와 선택형 비동기 Upskill 1개가 모두 활성화되고 신뢰됐습니다. 실제 명령 실행, 하위 에이전트 생성과 대화 압축을 거쳐 동기 훅 12종의 완료 이벤트 21건을 확인했습니다. 압축 후 시험용 표식도 회수했습니다.
+- 새 세션에서 Upskill의 새 CLI 경로를 확인했습니다. 당일 이미 완료된 보고서는 그대로 유지됐습니다. 별도 상태 폴더에서 시작 이벤트를 입력해 실제 0.180.0으로 보고서 생성에 성공했고 같은 날 재개 시 중복 실행을 건너뛰었습니다. 검증 PC의 자체 스킬 30개 파일 비교는 로컬 프로필에만 포함됩니다.
 
 ## Claude-Mem과 검증 당시의 12개 구성
 
