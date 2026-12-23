@@ -31,7 +31,7 @@ ADDED_AFTER_EMULATOR |= {
     'remotion-best-practices', 'remotion-captions', 'remotion-create', 'remotion-docs',
     'remotion-interactivity', 'remotion-maps', 'remotion-markup', 'remotion-multimedia',
     'remotion-render', 'remotion-saas', 'remotion-studio', 'remotion-upgrade',
-    'headroom', 'graphify', 'yt-dlp', 'whisper', 'ffmpeg-local',
+    'media-review', 'edge-tts', 'headroom', 'graphify', 'yt-dlp', 'whisper', 'ffmpeg-local',
 }
 ADDED_AFTER_EMULATOR |= {'ig-audit', 'ig-caption', 'ig-carousel', 'ig-comment', 'ig-dm', 'ig-human', 'ig-plan', 'ig-profile', 'ig-reel', 'ig-reply', 'ig-repurpose', 'ig-story', 'ig-viral'}
 SECTIONS = ['Purpose', 'When to Use', 'When Not to Use', 'Inputs', 'Workflow',

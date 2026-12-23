@@ -4,14 +4,16 @@
   <img src="logo.png" alt="AI Work Skills logo" width="560">
 </p>
 
-현재 Codex 환경에서 사용하는 **78개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
-매니페스트 갱신일은 **2026-12-23**이며, 전체 판정과 제한 사항은 [REVIEW.md](REVIEW.md)에 정리되어 있습니다.
+현재 Codex 환경에서 사용하는 **80개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
+매니페스트 갱신일은 **2026-12-24**이며, 전체 판정과 제한 사항은 [REVIEW.md](REVIEW.md)에 정리되어 있습니다.
 
-**78개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 57개와 고정 upstream 21개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
+**80개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 59개와 고정 upstream 21개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
+
+[영상 분석·효과음·제작 비용 및 QA](docs/MEDIA.md) · [소담이·소율이의 릴스 제작 흐름](docs/MEDIA_WORKFLOW.md)
 
 [Windows 독립 CLI 설치와 훅 승인](docs/CODEX_WINDOWS.md) · [자동 훅 12개 실행 기록](docs/HOOK_VERIFICATION_2026-12-20.md)
 
-공식 플러그인 5개·GSD 생성 스킬 73개·실행 도구는 별도 카탈로그로 함께 관리합니다. [외부 통합 설치와 23개 요청별 결과](docs/INTEGRATIONS.md)를 확인하세요.
+공식 플러그인 5개·GSD 생성 스킬 73개·실행 도구는 별도 카탈로그로 함께 관리합니다. [외부 통합 설치와 검토 결과](docs/INTEGRATIONS.md)를 확인하세요.
 
 다른 PC에서의 훅 의존성 설치, Claude-Mem·Headroom·Firecrawl·Whisper 설정과 사용자 신뢰 승인은 [추가 설정 안내](docs/ACTIVATION.md)에 정리했습니다.
 
@@ -37,6 +39,7 @@
 | UI·브라우저 | `ui-ux-pro-max`, `agent-browser`, `design-taste-frontend`, `frontend-design` |
 | 웹 수집 개발 | `firecrawl-build-interact`, `firecrawl-build-onboarding`, `firecrawl-build-scrape`, `firecrawl-build-search`, `firecrawl-build` |
 | Remotion | `remotion-best-practices`, `remotion-captions`, `remotion-create`, `remotion-docs`, `remotion-interactivity`, `remotion-maps`, `remotion-markup`, `remotion-multimedia`, `remotion-render`, `remotion-saas`, `remotion-studio`, `remotion-upgrade` |
+| 영상 분석·음성 합성 안내 | `media-review`, `edge-tts` |
 | 외부 실행 도구 | `headroom`, `graphify`, `yt-dlp`, `whisper`, `ffmpeg-local` |
 
 
@@ -61,7 +64,7 @@ python setup_tools.py
 python setup_integrations.py --install --plugins --user-path
 ```
 
-78개 스킬 구성은 기본 브랜치 `main`에서 제공합니다. 직전 태그 배포 내용은 [v2026.12.20.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1)와 [배포 기록](RELEASE_NOTES_v2026.12.20.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
+이 체크아웃은 80개 스킬을 관리합니다. 직전 태그 배포 내용은 [v2026.12.20.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1)와 [배포 기록](RELEASE_NOTES_v2026.12.20.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
 `setup_tools.py`는 글리프 생성에 필요한 Pillow와 fontTools를 저장소의 `.venv`에 설치합니다.

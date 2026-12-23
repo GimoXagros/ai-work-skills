@@ -105,6 +105,8 @@ def main():
     manifest = json.loads((ROOT / 'skills-lock.json').read_text(encoding='utf-8'))
     skills = manifest['skills']
     retired = manifest.get('retired_skills', [])
+    if len({s['name'].casefold() for s in skills}) != len(skills):
+        parser.error('Duplicate active skill name in manifest')
     if args.skill:
         requested = set(args.skill)
         known = ({s['name'] for s in skills} | {s['requested_name'] for s in skills}
