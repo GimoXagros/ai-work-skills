@@ -820,6 +820,15 @@
       "upstream_repo": "rany2/edge-tts",
       "upstream_ref": "eae23b11ee3924134bcaa4c6fdd09bfcbba309d3",
       "note": "Online speech safety and selection guide only. No service access or automatic installation."
+    },
+    {
+      "name": "antigravity-consult",
+      "requested_name": "antigravity-consult",
+      "source": "bundled",
+      "path": "skills/antigravity-consult",
+      "status": "custom",
+      "version": "2026.12.24.1",
+      "note": "Independent opt-in helper for Google's separately installed agy 1.6.3. Personal Free OAuth only. No runtime or credentials bundled."
     }
   ],
   "retired_skills": [
