@@ -78,6 +78,10 @@ python setup_integrations.py --install --plugins --user-path
 python install.py --dest "$env:USERPROFILE/.agents/skills"
 ```
 
+## Windows PC 간 Claude-Mem 개발 기록 공유
+
+[Claude-Mem 선택 동기화](docs/CLAUDE_MEM_SYNC.md)는 승인한 개인 프로젝트에서 직접 검토한 관찰 제목만 암호화해 공유합니다. 일반 설치는 동기화를 설정하지 않습니다. 별도 설치 후에도 키 등록과 프로젝트 승인, 신규 훅 신뢰가 필요합니다. [검증 및 제한 사항](docs/CLAUDE_MEM_SYNC_QA.md)을 먼저 확인하세요.
+
 ## Windows: 매일 첫 Codex 세션에서 Upskill
 
 새벽 시간 예약 대신, 최초 로컬 Codex 새 세션 또는 재개 시 하루 한 번 개선 분석을 실행하도록 선택 설치할 수 있습니다. 일반 설치는 훅을 등록하지 않습니다. 기존 자동 Upskill을 중지한 뒤 신규 훅만 직접 신뢰 승인하세요. [설치·상태 확인·해제 안내](docs/UPSKILL_STARTUP.md).
