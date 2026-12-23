@@ -4,7 +4,7 @@
     "agent-browser": "0.45.1",
     "chrome-devtools-mcp": "1.17.0",
     "firecrawl-cli": "1.32.0",
-    "hyperframes": "0.10.52"
+    "hyperframes": "0.10.63"
   },
   "private": true,
   "overrides": {

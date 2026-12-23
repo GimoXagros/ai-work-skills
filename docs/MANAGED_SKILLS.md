@@ -5,7 +5,7 @@
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
 | `exec-plan` | `skills/exec-plan` | `1.0.0` |
-| `deep-interview` | `Yeachan-Heo/oh-my-codex/skills/deep-interview` | `4a0f645b898e74d381ee7d4da1ced0bf26280896` |
+| `deep-interview` | `Yeachan-Heo/oh-my-codex/skills/deep-interview` | `70e43888c2d7ac8404f6cc93f53b8e157f370444` |
 | `frontend-testing-debugging` | `openai/plugins/plugins/build-web-apps/skills/frontend-testing-debugging` | `0722921d5542fc593105c27bd52630babd8b8c2a` |
 | `log-analyzer` | `skills/log-analyzer` | `3.1.0` |
 | `create-kr-patch` | `mcpads/create-retro-game-kr-patch/skills/create-kr-patch` | `4b360ab36399aea0c7dbd4ea1b5a0acec075726f` |
@@ -44,7 +44,7 @@
 | `ui-ux-pro-max` | `skills/ui-ux-pro-max` | `2026.12.20.1` |
 | `agent-browser` | `skills/agent-browser` | `2026.11.05.1` |
 | `design-taste-frontend` | `leonxlnx/taste-skill/skills/taste-skill` | `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb` |
-| `find-skills` | `vercel-labs/skills/skills/find-skills` | `97dc068369c333513f644050f39315cb745d73d4` |
+| `find-skills` | `vercel-labs/skills/skills/find-skills` | `248fea646fa7fdc2ebee05b7c083550047bc884b` |
 | `mcp-builder` | `anthropics/skills/skills/mcp-builder` | `ca45fc496a3436251f191354091d557da31c15b5` |
 | `frontend-design` | `anthropics/skills/skills/frontend-design` | `dbd4588f9e1033efb41dad4bef2f7947c8993d44` |
 | `firecrawl-build-interact` | `skills/firecrawl-build-interact` | `2026.10.18.1` |
@@ -52,18 +52,18 @@
 | `firecrawl-build-scrape` | `skills/firecrawl-build-scrape` | `2026.10.18.1` |
 | `firecrawl-build-search` | `skills/firecrawl-build-search` | `2026.10.18.1` |
 | `firecrawl-build` | `skills/firecrawl-build` | `2026.10.18.1` |
-| `remotion-best-practices` | `remotion-dev/skills/skills/remotion-best-practices` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-captions` | `remotion-dev/skills/skills/remotion-captions` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-create` | `remotion-dev/skills/skills/remotion-create` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-docs` | `remotion-dev/skills/skills/remotion-docs` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-interactivity` | `remotion-dev/skills/skills/remotion-interactivity` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-maps` | `remotion-dev/skills/skills/remotion-maps` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-markup` | `remotion-dev/skills/skills/remotion-markup` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-multimedia` | `remotion-dev/skills/skills/remotion-multimedia` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-render` | `remotion-dev/skills/skills/remotion-render` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-saas` | `remotion-dev/skills/skills/remotion-saas` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-studio` | `remotion-dev/skills/skills/remotion-studio` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
-| `remotion-upgrade` | `remotion-dev/skills/skills/remotion-upgrade` | `5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a` |
+| `remotion-best-practices` | `remotion-dev/skills/skills/remotion-best-practices` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-captions` | `remotion-dev/skills/skills/remotion-captions` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-create` | `remotion-dev/skills/skills/remotion-create` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-docs` | `remotion-dev/skills/skills/remotion-docs` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-interactivity` | `remotion-dev/skills/skills/remotion-interactivity` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-maps` | `remotion-dev/skills/skills/remotion-maps` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-markup` | `remotion-dev/skills/skills/remotion-markup` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-multimedia` | `remotion-dev/skills/skills/remotion-multimedia` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-render` | `remotion-dev/skills/skills/remotion-render` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-saas` | `remotion-dev/skills/skills/remotion-saas` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-studio` | `remotion-dev/skills/skills/remotion-studio` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
+| `remotion-upgrade` | `remotion-dev/skills/skills/remotion-upgrade` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
 | `headroom` | `skills/headroom` | `2026.12.20.1` |
 | `graphify` | `skills/graphify` | `2026.12.20.1` |
 | `yt-dlp` | `skills/yt-dlp` | `2026.12.20.1` |

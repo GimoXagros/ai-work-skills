@@ -82,14 +82,14 @@
     },
     {
       "repo": "Graphify-Labs/graphify",
-      "ref": "05849b4d4fca94a4cba8b70501346720246106ed",
+      "ref": "2229fd5871a460d383406b889fe3ba1f7108a418",
       "url": "https://github.com/Graphify-Labs/graphify",
       "license": "Apache-2.0",
       "skills": [
         "graphify"
       ],
       "kind": "python",
-      "package": "graphifyy==0.9.131"
+      "package": "graphifyy==0.9.132"
     },
     {
       "repo": "headroomlabs-ai/headroom",
@@ -104,14 +104,14 @@
     },
     {
       "repo": "heygen-com/hyperframes",
-      "ref": "c9e8ccfe18c09e5eda1963b9978fa8f0de76e640",
+      "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
       "url": "https://github.com/heygen-com/hyperframes",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "npm",
-      "package": "hyperframes@0.10.52",
+      "package": "hyperframes@0.10.63",
       "plugin": "hyperframes",
-      "version": "0.10.52"
+      "version": "0.10.63"
     },
     {
       "repo": "iamneilroberts/claude-skills",
@@ -185,7 +185,7 @@
     },
     {
       "repo": "remotion-dev/skills",
-      "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "ref": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
       "url": "https://github.com/remotion-dev/skills",
       "license": "NOASSERTION",
       "skills": [
@@ -206,13 +206,13 @@
     },
     {
       "repo": "thedotmack/claude-mem",
-      "ref": "1e9d21e830367601e4ecca8afe9ec936afa16847",
+      "ref": "4e68cae8bef99984aeb44fea2e7a7d85d44276ad",
       "url": "https://github.com/thedotmack/claude-mem",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "skills",
       "plugin": "claude-mem",
-      "version": "17.14.1"
+      "version": "17.18.1"
     },
     {
       "repo": "vercel-labs/agent-browser",
@@ -227,7 +227,7 @@
     },
     {
       "repo": "vercel-labs/skills",
-      "ref": "97dc068369c333513f644050f39315cb745d73d4",
+      "ref": "248fea646fa7fdc2ebee05b7c083550047bc884b",
       "url": "https://github.com/vercel-labs/skills",
       "license": "MIT",
       "skills": [

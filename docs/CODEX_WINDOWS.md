@@ -28,10 +28,10 @@ $env:Path = $cliBin.DirectoryName + ';' + $env:Path
 
 ## Claude-Mem과 검증 당시의 12개 구성
 
-기존 공식 로컬 설치본이 활성화된 경우 설치기는 Claude-Mem 중복 설치를 건너뜁니다. 새 PC에서 메모리를 사용할 때는 공식 로컬 설치기로 계정과 제공자를 직접 설정하세요. 기존 사용자라면 `install` 대신 `npx.cmd --yes claude-mem@17.14.1 update`로 기존 설정을 유지합니다.
+기존 공식 로컬 설치본이 활성화된 경우 설치기는 Claude-Mem 중복 설치를 건너뜁니다. 새 PC에서 메모리를 사용할 때는 공식 로컬 설치기로 계정과 제공자를 직접 설정하세요. 기존 사용자라면 `install` 대신 `npx.cmd --yes claude-mem@17.18.1 update`로 기존 설정을 유지합니다.
 
 ```powershell
-npx.cmd --yes claude-mem@17.14.1 install --ide codex
+npx.cmd --yes claude-mem@17.18.1 install --ide codex
 python -X utf8 setup_integrations.py --plugins
 python -X utf8 configure_codex.py
 python -X utf8 verify_hook_trust.py

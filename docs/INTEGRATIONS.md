@@ -43,14 +43,14 @@ CODEX_HOME을 사용하는 경우 위 `.codex` 대신 해당 경로를 사용합
 - `integrations-lock.json`: 요청 원본 전체의 검토 커밋과 실행 패키지 버전을 기록합니다. 소스 HEAD와 패키지 배포 버전은 별도입니다.
 - `tools/npm/package-lock.json`: npm 하위 의존성의 버전·무결성 값을 보존합니다. Python은 최상위 버전 고정이며 하위 의존성 전체를 모든 PC에서 동일하게 잠그지는 않습니다.
 
-기존 Remotion 플러그인과 직접 설치한 Remotion 스킬은 중복 노출될 수 있습니다. 이번 직접 설치본은 4.0.550입니다. 기존 플러그인 캐시를 수동 수정하거나 삭제하지 않습니다. ECC·GSD·Superpowers·Ponytail의 계획/검증 기능도 겹치므로 한 작업에 모두 강제 호출하지 말고 요청과 프로젝트 지침에 맞춰 선택합니다.
+기존 Remotion 플러그인과 직접 설치한 Remotion 스킬은 중복 노출될 수 있습니다. 이번 직접 설치본은 4.0.551입니다. 기존 플러그인 캐시를 수동 수정하거나 삭제하지 않습니다. ECC·GSD·Superpowers·Ponytail의 계획/검증 기능도 겹치므로 한 작업에 모두 강제 호출하지 말고 요청과 프로젝트 지침에 맞춰 선택합니다.
 
 ## 요청별 반영 결과
 
 | 요청 | 반영 방식 | 사용 조건·검증 범위 |
 |---|---|---|
 | Headroom | CLI 0.46.0 + 독립 안내 스킬 | proxy/code/mcp extras 설치. 버전 확인. 프록시 전환·대화 수집·서비스 자동 시작은 하지 않음 |
-| Claude-Mem | 공식 Codex 플러그인 17.14.1 | 패키지 등록 확인. 메모리 provider 설정과 훅 신뢰·실제 수집은 별도 |
+| Claude-Mem | 공식 Codex 플러그인 17.18.1 | 패키지 등록 확인. 메모리 provider 설정과 훅 신뢰·실제 수집은 별도 |
 | claude-code-setup | claude-automation-recommender | Claude Code 자동화 추천 안내. Codex 설정 자동 전환 기능으로 표시하지 않음 |
 | task-observer | Codex용 수정 번들 | 명시적인 회고·관찰 요청으로 범위 제한. 자동 영구 메모리/주간 작업 생성 제거, CC BY 4.0 출처 유지 |
 | ECC | 공식 Codex 플러그인 2.2.3 | 원본 플러그인 스킬 제공. 모든 workflow/MCP 서버의 실제 실행 검증은 아님 |
@@ -66,12 +66,12 @@ CODEX_HOME을 사용하는 경우 위 `.codex` 대신 해당 경로를 사용합
 | mcp-builder | 고정 다운로드 | 포함된 라이선스 보존 |
 | Superpowers | 공식 Codex 플러그인 7.1.0 | 설치·등록 확인, 모든 다단계 workflow 검증은 아님 |
 | frontend-design | 고정 다운로드 | 포함된 라이선스 보존 |
-| Remotion | 12개 스킬 4.0.550 고정 다운로드 | 프로젝트별 Remotion 패키지 설치나 영상 렌더는 별도 |
-| HyperFrames | 공식 플러그인 + CLI 0.10.52 | Windows 긴 경로 설치 보완, 버전 확인. 영상 렌더는 별도 |
+| Remotion | 12개 스킬 4.0.551 고정 다운로드 | 프로젝트별 Remotion 패키지 설치나 영상 렌더는 별도 |
+| HyperFrames | 공식 플러그인 + CLI 0.10.63 | Windows 긴 경로 설치 보완, 버전 확인. 영상 렌더는 별도 |
 | yt-dlp | CLI 2026.12.12 + 독립 안내 스킬 | 버전 확인. 사용자 콘텐츠 다운로드는 하지 않음 |
 | Whisper | 패키지 20250625 + 독립 안내 스킬 | CLI import/help 성공. 모델 가중치 다운로드·전사 정확도 검증은 별도 |
 | FFmpeg | 9.0.2 Windows essentials + 독립 안내 스킬 | 공식 다운로드 페이지가 안내하는 Gyan 빌드 SHA-256 검증. 합성 영상 1초 encode/probe/full decode 성공 |
-| Graphify | graphifyy 0.9.131 + 독립 안내 스킬 | log-analyzer에서 노드 34개, 간선 33개 생성. 전역 always-on AGENTS.md·훅 대신 요청별 실행 |
+| Graphify | graphifyy 0.9.132 + 독립 안내 스킬 | log-analyzer에서 노드 34개, 간선 33개 생성. 전역 always-on AGENTS.md·훅 대신 요청별 실행 |
 
 ## 설치와 활성화의 구분
 
