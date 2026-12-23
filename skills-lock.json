@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "skills": [
     {
       "name": "exec-plan",
@@ -591,7 +591,7 @@
       "source": "bundled",
       "path": "skills/yt-dlp",
       "status": "custom",
-      "version": "2026.12.20.1",
+      "version": "2026.12.24.1",
       "upstream_repo": "yt-dlp/yt-dlp",
       "upstream_ref": "5069ada7332af7fa0f9ac3c770f402489621cbd7",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
@@ -602,7 +602,7 @@
       "source": "bundled",
       "path": "skills/whisper",
       "status": "custom",
-      "version": "2026.10.18.1",
+      "version": "2026.12.24.1",
       "upstream_repo": "openai/whisper",
       "upstream_ref": "86098128c0b4f24f0e2aa2994de830614b474227",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
@@ -613,7 +613,7 @@
       "source": "bundled",
       "path": "skills/ffmpeg-local",
       "status": "custom",
-      "version": "2026.10.18.1",
+      "version": "2026.12.24.1",
       "upstream_repo": "ffmpeg/ffmpeg",
       "upstream_ref": "b60ab6c9a4583cd4bbdc010b412d598945919da8",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
@@ -794,6 +794,32 @@
       "upstream_ref": "d03c56bb598be770c60b201f94237e5d1a4268a6",
       "license": "MIT",
       "note": "Codex SNS bundle: local paths, explicit skill calls, portable script entrypoints, private voice template and draft-only account boundaries; English heuristic limits documented."
+    },
+    {
+      "name": "media-review",
+      "requested_name": "media-review",
+      "source": "bundled",
+      "path": "skills/media-review",
+      "status": "custom",
+      "version": "2026.12.24.1",
+      "upstream_repo": "bradautomates/claude-video",
+      "upstream_ref": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "note": "Independent local timeline, audio QA, synthetic sample and cost planning.",
+      "requires": [
+        "ffmpeg-local",
+        "whisper"
+      ]
+    },
+    {
+      "name": "edge-tts",
+      "requested_name": "edge-tts",
+      "source": "bundled",
+      "path": "skills/edge-tts",
+      "status": "custom",
+      "version": "2026.12.24.1",
+      "upstream_repo": "rany2/edge-tts",
+      "upstream_ref": "eae23b11ee3924134bcaa4c6fdd09bfcbba309d3",
+      "note": "Online speech safety and selection guide only. No service access or automatic installation."
     }
   ],
   "retired_skills": [

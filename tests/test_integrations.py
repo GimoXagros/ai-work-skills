@@ -76,10 +76,15 @@ class IntegrationTests(unittest.TestCase):
 
     def test_catalog_and_plugin_pins(self):
         lock = setup.read_lock()
-        self.assertEqual(lock['requested_links'], 23)
-        self.assertEqual(len(lock['repositories']), 22)
+        self.assertEqual(lock['requested_links'], 28)
+        self.assertEqual(len(lock['repositories']), 27)
         repos = {r['repo'].lower(): r for r in lock['repositories']}
-        self.assertEqual(len(repos), 22)
+        self.assertEqual(len(repos), 27)
+        references = {key for key, row in repos.items() if row['kind'] == 'reference'}
+        self.assertEqual(references, {'bradautomates/claude-video', 'leonxlnx/earshot',
+                                      'panniantong/agent-reach', 'openmontageinc/openmontage', 'rany2/edge-tts'})
+        for key in references:
+            self.assertTrue({'plugin', 'package'}.isdisjoint(repos[key]))
         for row in repos.values():
             self.assertRegex(row['ref'], r'^[0-9a-f]{40}$')
         market = json.loads((ROOT / '.agents/plugins/marketplace.json').read_text())

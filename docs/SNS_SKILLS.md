@@ -1,5 +1,7 @@
 # SNS 관리 스킬 묶음
 
+영상 분석과 새 릴스 구성은 [로컬 미디어 도구](MEDIA.md)와 [제작 절차](MEDIA_WORKFLOW.md)를 사용합니다. 온라인 전송·비용·게시·DM은 각각 별도 승인이 필요합니다.
+
 2026-10-22 기준. Instagram 전용 13개를 같은 설치기에 등록했습니다. 원본은 [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6), MIT이며 각 폴더에 라이선스를 보존합니다.
 
 | 작업 | 스킬 | 산출물 |
@@ -26,7 +28,7 @@ ECC의 콘텐츠·브랜드·SNS 관련 스킬은 플러그인 제공 기능입�
 
 ## 설치와 개인 자료
 
-기본 `python -X utf8 install.py`는 활성 78개를 관리합니다. SNS 전체만 선택하려면:
+기본 `python -X utf8 install.py`는 활성 80개를 관리합니다. SNS 전체만 선택하려면:
 
 ```powershell
 python -X utf8 install.py --skill ig-profile --skill ig-audit --skill ig-viral --skill ig-plan --skill ig-reel --skill ig-caption --skill ig-carousel --skill ig-story --skill ig-comment --skill ig-reply --skill ig-dm --skill ig-repurpose --skill ig-human

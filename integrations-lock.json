@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_at": "2026-12-20",
-  "requested_links": 23,
+  "requested_links": 28,
   "repositories": [
     {
       "repo": "affaan-m/ecc",
@@ -245,6 +245,55 @@
       ],
       "kind": "python",
       "package": "yt-dlp==2026.12.12"
+    },
+    {
+      "repo": "bradautomates/claude-video",
+      "ref": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+      "url": "https://github.com/bradautomates/claude-video",
+      "license": "MIT",
+      "skills": [
+        "media-review"
+      ],
+      "kind": "reference",
+      "reviewed_release": "v0.3.2"
+    },
+    {
+      "repo": "Leonxlnx/earshot",
+      "ref": "613c86743cc912c1dbbbf7a8c54ac472184b5b05",
+      "url": "https://github.com/Leonxlnx/earshot",
+      "license": "MIT",
+      "skills": [],
+      "kind": "reference",
+      "reviewed_release": "v1.0.0"
+    },
+    {
+      "repo": "Panniantong/Agent-Reach",
+      "ref": "1571cbd75eab08709e5ae3781d9e14a2b0ffd893",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "license": "MIT",
+      "skills": [],
+      "kind": "reference",
+      "reviewed_release": "v1.6.3"
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "ref": "4daa0566053be270ee6109dee0b0c940bcce7301",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "license": "AGPL-3.0",
+      "skills": [],
+      "kind": "reference",
+      "reviewed_release": null
+    },
+    {
+      "repo": "rany2/edge-tts",
+      "ref": "eae23b11ee3924134bcaa4c6fdd09bfcbba309d3",
+      "url": "https://github.com/rany2/edge-tts",
+      "license": "LGPL-3.0-only AND MIT",
+      "skills": [
+        "edge-tts"
+      ],
+      "kind": "reference",
+      "reviewed_release": "7.4.2"
     }
   ],
   "bootstrap": {
@@ -275,5 +324,6 @@
     "ecc": {
       "fast-uri": "3.1.9"
     }
-  }
+  },
+  "media_checked_at": "2026-12-24"
 }

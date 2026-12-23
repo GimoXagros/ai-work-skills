@@ -1,6 +1,6 @@
 # 저장소 전체 관리 목록
 
-기준: 2026-12-23. 독립 스킬 **78개** = 번들 **57개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
+기준: 2026-12-24. 독립 스킬 **80개** = 번들 **59개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
 
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
@@ -66,9 +66,9 @@
 | `remotion-upgrade` | `remotion-dev/skills/skills/remotion-upgrade` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
 | `headroom` | `skills/headroom` | `2026.12.20.1` |
 | `graphify` | `skills/graphify` | `2026.12.20.1` |
-| `yt-dlp` | `skills/yt-dlp` | `2026.12.20.1` |
-| `whisper` | `skills/whisper` | `2026.10.18.1` |
-| `ffmpeg-local` | `skills/ffmpeg-local` | `2026.10.18.1` |
+| `yt-dlp` | `skills/yt-dlp` | `2026.12.24.1` |
+| `whisper` | `skills/whisper` | `2026.12.24.1` |
+| `ffmpeg-local` | `skills/ffmpeg-local` | `2026.12.24.1` |
 
 ## SNS 추가 관리 항목
 
@@ -87,5 +87,7 @@
 | `ig-repurpose` | `skills/ig-repurpose` / Jakeschincariol/instagram-agent-skill | `2026.10.22.1` |
 | `ig-story` | `skills/ig-story` / Jakeschincariol/instagram-agent-skill | `2026.10.22.1` |
 | `ig-viral` | `skills/ig-viral` / Jakeschincariol/instagram-agent-skill | `2026.10.22.1` |
+| `media-review` | `skills/media-review` | `2026.12.24.1` |
+| `edge-tts` | `skills/edge-tts` | `2026.12.24.1` |
 
 SNS 역할·설치 선택과 도구의 한계: [SNS_SKILLS.md](SNS_SKILLS.md).
