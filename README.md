@@ -69,6 +69,7 @@ python setup_integrations.py --install --plugins --user-path
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
 `setup_tools.py`는 글리프 생성에 필요한 uharfbuzz, PyPNG와 fontTools를 저장소의 `.venv`에 설치합니다.
+[Pillow 보안 공지](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)에 따라 글리프 도구 1.1.0에서 Pillow 의존성을 제거했습니다. 이전 환경에 설치된 Pillow는 자동으로 삭제되지 않습니다. 새 체크아웃에서 전용 환경을 만들거나 기존 전용 환경에서 다른 패키지가 사용하지 않는지 확인한 뒤 제거합니다. 새 렌더러는 글자 모양과 폭이 달라질 수 있으므로 기존 아틀라스와 픽셀을 비교한 뒤 교체합니다.
 설치 후 목록이 바로 갱신되지 않으면 Codex를 다시 시작합니다.
 
 다른 위치에 설치하려면 다음처럼 지정합니다.

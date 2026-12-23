@@ -17,7 +17,7 @@ spec = importlib.util.spec_from_file_location("consult", SCRIPT)
 agy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(agy)
 
-BUCKET = {"id": "gemini-weekly", "window": "weekly", "remaining_fraction": 0.8}
+BUCKET = {"id": "gemini-weekly", "window": "weekly", "remaining_fraction": 0.8, "description": "Weekly"}
 GROUP = {"name": "Gemini Models", "buckets": [BUCKET]}
 REPORT = {"status": "SUCCESS", "command": {"name": "usage", "data": {"groups": [GROUP]}}}
 FREE = json.dumps(REPORT)
@@ -25,7 +25,7 @@ MODELS = "gemini-helium-low\tGemini Helium (Low)\ngemini-4-hydrogen-high"
 INIT = '{"event":"init","init":{"permission_mode":"strict","model":"gemini-helium-low"}}'
 STEP = '{"event":"step_update","step_update":{"step_type":"agent_response","state":"DONE"}}'
 FINAL = '{"event":"result","result":{"status":"SUCCESS","num_turns":1,"response":"공개 의견"}}'
-OK = "\n".join([INIT, STEP, FINAL])
+OK = "\n".join([INIT, STEP.replace("DONE", "ACTIVE"), STEP, FINAL])
 
 
 class ConsultTests(unittest.TestCase):
@@ -87,7 +87,9 @@ class ConsultTests(unittest.TestCase):
         policy = json.loads(argv[argv.index("--settings") + 1])
         self.assertIs(policy["useG1Credits"], False)
         self.assertEqual(policy["toolPermission"], "strict")
-        for action in ("command", "unsandboxed", "read_file", "write_file", "mcp", "read_url", "execute_url"):
+        self.assertEqual(policy["agentMode"], "")
+        self.assertNotIn("--mode", argv)
+        for action in ("command", "read_file", "write_file", "mcp", "read_url", "execute_url"):
             self.assertIn(action + "(*)", policy["permissions"]["deny"])
 
     def test_preflight_stop(self):
