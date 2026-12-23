@@ -5,7 +5,7 @@ description: Rasterize a selected font into verified fixed-cell retro-game glyph
 
 # Image glyph generator
 
-Original ai-work-skills implementation, version 1.0.0. This skill provides reproducible font rasterization; the supplied Google answer's unverified image-generation CLI options are not used.
+Original ai-work-skills implementation, version 1.1.0. This skill provides reproducible font rasterization; the supplied Google answer's unverified image-generation CLI options are not used.
 
 1. Choose the font asset explicitly with the user or existing project. Record its hash and usage terms. Do not bundle a system font, silently replace missing glyphs or synthesize Hangul from arbitrary strokes.
 2. Establish the game's cell geometry, baseline, bit depth, character order and encoding map. Keep Unicode normalization explicit. This helper accepts single Unicode code points, not complex-script shaping, ligatures or composed sequences.
@@ -27,8 +27,8 @@ python -m pip install -r requirements.txt
 python scripts/rasterize_glyphs.py --font selected.ttf --spec glyphs.json --output new-atlas
 ```
 
-Use Python 3.11+ with the pinned, patched dependencies. Do not fall back to Pillow 12.x for Python 3.10. `size` and cell dimensions are 1..512; baseline is measured from the cell top. `x_offset` positions the baseline origin horizontally. `threshold` is 1..255. TTF/OTF and collection face 0 are supported by the installed font libraries; select a separate face file if another face is needed.
+Use Python 3.11+ with pinned uharfbuzz, PyPNG and fontTools. Version 1.1 uses unhinted outlines. Recheck pixels, clipping, advances and thresholds before replacing an earlier atlas. Bitmap-only fonts are unsupported. `size` and cell dimensions are 1..512; baseline is measured from the cell top. `x_offset` positions the baseline origin horizontally. `threshold` is 1..255. TTF/OTF and collection face 0 are supported by the installed font libraries; select a separate face file if another face is needed.
 
 The output directory must not already exist. It contains `atlas.png` (black background, white glyph pixels, up to 16 columns) and `manifest.json` (ordered glyph IDs, code points, ink bounds, advances, font hash and library versions). Blank space must be explicitly allowed. The atlas is binary luminance, not a transparent icon or console-ready tile file.
 
-API references: [Pillow ImageFont](https://pillow.readthedocs.io/en/stable/reference/ImageFont.html), [fontTools TTFont](https://fonttools.readthedocs.io/en/latest/ttLib/ttFont.html).
+API references: [HarfBuzz rasterization](https://harfbuzz.github.io/harfbuzz-hb-raster.html#hb-raster-draw-t), [fontTools TTFont](https://fonttools.readthedocs.io/en/latest/ttLib/ttFont.html).

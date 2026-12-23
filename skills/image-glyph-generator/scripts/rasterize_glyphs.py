@@ -8,8 +8,8 @@ import tempfile
 
 
 def rasterize(font_path, spec, output):
-    import PIL
-    from PIL import Image, ImageDraw, ImageFont
+    import png
+    import uharfbuzz as hb
     import fontTools
     from fontTools.ttLib import TTFont
 
@@ -37,34 +37,53 @@ def rasterize(font_path, spec, output):
         missing = [f'U+{ord(c):04X}' for c in chars if not cmap.get(ord(c)) or cmap[ord(c)] == '.notdef']
     if missing:
         raise ValueError('Font lacks glyphs: ' + ', '.join(missing))
-    font = ImageFont.truetype(str(font_path), size, index=0, layout_engine=ImageFont.Layout.BASIC)
+    font = hb.Font(hb.Face(font_path.read_bytes(), 0))
+    font.scale = (size * 64, size * 64)
     columns = min(16, len(chars))
-    atlas = Image.new('L', (columns * width, ((len(chars) + columns - 1) // columns) * height), 0)
+    atlas_width = columns * width
+    atlas_height = ((len(chars) + columns - 1) // columns) * height
+    atlas = [bytearray(atlas_width) for _ in range(atlas_height)]
     records = []
     for glyph_id, char in enumerate(chars):
-        # Render with padding before cropping; actual ink bounds detect clipping, including antialiasing.
-        left, top, right, bottom = font.getbbox(char, anchor='ls')
-        pad = max(size * 4, abs(left), abs(top), abs(right), abs(bottom), abs(x_offset)) + 8
-        canvas = Image.new('L', (width + pad * 2, height + pad * 2), 0)
-        ImageDraw.Draw(canvas).text((pad + x_offset, pad + baseline), char, font=font, fill=255, anchor='ls')
-        bounds = canvas.getbbox()
-        if bounds and (bounds[0] < pad or bounds[1] < pad or bounds[2] > pad + width or bounds[3] > pad + height):
-            raise ValueError(f'Glyph U+{ord(char):04X} clips the cell; adjust dimensions or baseline explicitly')
-        cell = canvas.crop((pad, pad, pad + width, pad + height)).point(lambda p: 255 if p >= threshold else 0)
-        if cell.getbbox() is None and char not in allow_empty:
+        index = font.get_nominal_glyph(ord(char))
+        draw = hb.RasterDraw()
+        draw.scale_factor = (64, 64)
+        if not index or not draw.draw_glyph_or_fail(font, index):
+            raise ValueError(f'Unsupported outline for U+{ord(char):04X}')
+        image = draw.render()
+        if image is None:
+            raise ValueError('Glyph rasterization failed')
+        ext, pixels = image.extents, image.buffer
+        left, top, right, bottom = width, height, 0, 0
+        # A8 rows run bottom up. Ignore padding and check clipping before thresholding.
+        for row in range(ext.height):
+            y = baseline - ext.y_origin - row - 1
+            start = row * ext.stride
+            for col, alpha in enumerate(pixels[start:start + ext.width]):
+                if not alpha:
+                    continue
+                x = x_offset + ext.x_origin + col
+                if not (0 <= x < width and 0 <= y < height):
+                    raise ValueError(f'Glyph U+{ord(char):04X} clips the cell; adjust dimensions or baseline explicitly')
+                if alpha >= threshold:
+                    atlas[glyph_id // columns * height + y][glyph_id % columns * width + x] = 255
+                    left, top = min(x, left), min(y, top)
+                    right, bottom = max(x + 1, right), max(y + 1, bottom)
+        if not right and char not in allow_empty:
             raise ValueError(f'Glyph U+{ord(char):04X} has no visible pixels; explicitly allow intended blank glyphs')
-        atlas.paste(cell, ((glyph_id % columns) * width, (glyph_id // columns) * height))
         records.append({'glyph_id': glyph_id, 'char': char, 'codepoint': f'U+{ord(char):04X}',
-                        'ink_bbox': cell.getbbox(), 'font_advance_px': font.getlength(char)})
+                        'ink_bbox': (left, top, right, bottom) if right else None,
+                        'font_advance_px': font.get_glyph_h_advance(index) / 64})
     manifest = {'schema_version': 1, 'font_sha256': hashlib.sha256(font_path.read_bytes()).hexdigest(),
                 'settings': spec, 'columns': columns, 'glyphs': records,
-                'pillow': PIL.__version__, 'fonttools': fontTools.__version__,
+                'uharfbuzz': hb.__version__, 'harfbuzz': hb.version_string(), 'pypng': png.__version__, 'fonttools': fontTools.__version__,
                 'note': 'Atlas contains binary luminance pixels; console tile packing is a separate operation.'}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.glyph-stage-', dir=output.parent) as temporary:
         stage = Path(temporary) / 'result'
         stage.mkdir()
-        atlas.save(stage / 'atlas.png')
+        with (stage / 'atlas.png').open('wb') as stream:
+            png.Writer(atlas_width, atlas_height, greyscale=True, bitdepth=8).write(stream, atlas)
         (stage / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         stage.rename(output)
     return manifest

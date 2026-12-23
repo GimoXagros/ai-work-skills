@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     if sys.version_info < (3, 11):
-        raise SystemExit('Glyph tools require Python 3.11 or newer for patched Pillow. Core skill installation still supports Python 3.10.')
+        raise SystemExit('Glyph tools require Python 3.11 or newer for HarfBuzz rasterization. Core skill installation still supports Python 3.10.')
     environment = ROOT / '.venv'
     if environment.is_symlink() or (hasattr(environment, 'is_junction') and environment.is_junction()):
         raise SystemExit('Refusing a linked virtual environment.')
@@ -21,7 +21,7 @@ def main():
         venv.EnvBuilder(with_pip=True).create(environment)
     subprocess.run([str(python), '-m', 'pip', 'install', '-r',
                     str(ROOT / 'skills/image-glyph-generator/requirements.txt')], check=True)
-    subprocess.run([str(python), '-c', 'from PIL import ImageFont; from fontTools.ttLib import TTFont; print("Glyph dependencies ready")'], check=True)
+    subprocess.run([str(python), '-c', 'from uharfbuzz import RasterDraw; import png; from fontTools.ttLib import TTFont; print("Glyph dependencies ready")'], check=True)
     print(f'Use this Python for glyph generation: {python}')
 
 

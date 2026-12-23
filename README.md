@@ -54,7 +54,7 @@
 
 ## 설치
 
-Git과 Python 3.10 이상을 준비합니다. 선택 사항인 글리프 생성 도구(`setup_tools.py`)에는 보안 수정된 Pillow를 위해 Python 3.11 이상이 필요합니다. 공개 저장소이므로 GitHub 로그인은 필요하지 않습니다.
+Git과 Python 3.10 이상을 준비합니다. 선택 사항인 글리프 생성 도구(`setup_tools.py`)에는 HarfBuzz를 위해 Python 3.11 이상이 필요합니다. 공개 저장소이므로 GitHub 로그인은 필요하지 않습니다.
 
 ```powershell
 git clone --branch main https://github.com/GimoXagros/ai-work-skills.git
@@ -65,10 +65,10 @@ python setup_tools.py
 python setup_integrations.py --install --plugins --user-path
 ```
 
-이 체크아웃은 81개 스킬을 관리합니다. 직전 태그 배포 내용은 [v2026.12.20.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1)와 [배포 기록](RELEASE_NOTES_v2026.12.20.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
+이 체크아웃은 81개 스킬을 관리합니다. [최신 배포 기록](https://github.com/GimoXagros/ai-work-skills/releases/latest)에서 태그별 변경 내용과 검증 범위를 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
-`setup_tools.py`는 글리프 생성에 필요한 Pillow와 fontTools를 저장소의 `.venv`에 설치합니다.
+`setup_tools.py`는 글리프 생성에 필요한 uharfbuzz, PyPNG와 fontTools를 저장소의 `.venv`에 설치합니다.
 설치 후 목록이 바로 갱신되지 않으면 Codex를 다시 시작합니다.
 
 다른 위치에 설치하려면 다음처럼 지정합니다.
