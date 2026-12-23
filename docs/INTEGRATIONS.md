@@ -1,3 +1,5 @@
+[Google Antigravity CLI 선택 연동](ANTIGRAVITY.md)은 별도 설치한 공식 실행 파일만 사용합니다. 기본 설치는 안내와 로컬 검사 도구만 복사합니다. 기존 통합 설치기·API 카탈로그·계정·훅은 변경하지 않습니다.
+
 2026-12-24 [미디어 통합과 검증](MEDIA.md)에서 원본 9개를 점검했습니다. 기존 4개를 재사용하고 5개를 참조 전용으로 추가해 `integrations-lock.json`은 누적 28개 링크와 27개 저장소를 기록합니다. `kind=reference`는 패키지·플러그인 설치 대상에서 제외됩니다.
 
 2026-12-20 [배포 기록](../RELEASE_NOTES_v2026.12.20.1.md) · [Windows CLI와 훅 설정](CODEX_WINDOWS.md) · [검증 범위](HOOK_VERIFICATION_2026-12-20.md)
@@ -6,7 +8,7 @@
 
 2026-10-25 현재 버전·보안 수정·실행 검증: [v2026.10.25.2 배포 기록](../RELEASE_NOTES_v2026.10.25.2.md). 아래 최초 검토 표는 당시의 기록을 보존합니다.
 
-SNS 13개, improve-system 1개와 미디어 2개 반영 후 현재 독립 스킬은 80개입니다. 아래 64개·23개 요청 수치는 2026-10-18 당시 통합 검토 범위이며 현재 [SNS 묶음](SNS_SKILLS.md)과 [전체 목록](MANAGED_SKILLS.md)을 함께 확인합니다.
+SNS 13개, improve-system 1개와 미디어 2개, 외부 자문 1개 반영 후 현재 독립 스킬은 81개입니다. 아래 64개·23개 요청 수치는 2026-10-18 당시 통합 검토 범위이며 현재 [SNS 묶음](SNS_SKILLS.md)과 [전체 목록](MANAGED_SKILLS.md)을 함께 확인합니다.
 
 # 외부 스킬·플러그인·실행 도구 관리
 
@@ -39,9 +41,9 @@ CODEX_HOME을 사용하는 경우 위 `.codex` 대신 해당 경로를 사용합
 
 ## 관리 범위와 중복
 
-- `skills-lock.json`: 독립 스킬 80개(번들 59개 + 고정 upstream 21개). 같은 설치기·변경 전 백업·파일 해시 검증을 적용합니다.
+- `skills-lock.json`: 독립 스킬 81개(번들 60개 + 고정 upstream 21개). 같은 설치기·변경 전 백업·파일 해시 검증을 적용합니다.
 - `.agents/plugins/marketplace.json`: ECC, Claude-Mem, Ponytail, Superpowers, HyperFrames의 공식 Codex 플러그인 5개. 원본 커밋을 고정하고 Codex 설치기로 관리합니다.
-- GSD Core 1.25.0의 격리된 Codex 로컬 설치에서 스킬 73개와 업데이트 확인 훅을 확인했습니다. 독립 스킬 80개에 포함하지 않습니다.
+- GSD Core 1.25.0의 격리된 Codex 로컬 설치에서 스킬 73개와 업데이트 확인 훅을 확인했습니다. 독립 스킬 81개에 포함하지 않습니다.
 - `integrations-lock.json`: 요청 원본 전체의 검토 커밋과 실행 패키지 버전을 기록합니다. 소스 HEAD와 패키지 배포 버전은 별도입니다.
 - `tools/npm/package-lock.json`: npm 하위 의존성의 버전·무결성 값을 보존합니다. Python은 최상위 버전 고정이며 하위 의존성 전체를 모든 PC에서 동일하게 잠그지는 않습니다.
 

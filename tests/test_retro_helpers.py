@@ -241,16 +241,19 @@ class RasterTests(unittest.TestCase):
                 'baseline': 8, 'allow_empty': [' ']}
 
     def test_atlas_is_binary_and_reproducible(self):
-        from PIL import Image
+        import png
         with tempfile.TemporaryDirectory() as temporary:
             first, second = Path(temporary) / 'a', Path(temporary) / 'b'
             manifest = raster.rasterize(self.font_path, self.spec(), first)
             raster.rasterize(self.font_path, self.spec(), second)
             self.assertEqual((first / 'atlas.png').read_bytes(), (second / 'atlas.png').read_bytes())
             self.assertEqual(manifest['glyphs'][0]['codepoint'], 'U+0041')
-            with Image.open(first / 'atlas.png') as atlas:
-                self.assertEqual(atlas.size, (16, 10))
-                self.assertEqual({v for _, v in atlas.getcolors()}, {0, 255})
+            width, height, pixels, info = png.Reader(bytes=(first / 'atlas.png').read_bytes()).read_flat()
+            self.assertEqual((width, height, info['bitdepth'], info['greyscale']), (16, 10, 8, True))
+            self.assertEqual(list(pixels), [255 if 1 <= x < 6 and 1 <= y < 8 else 0
+                                             for y in range(10) for x in range(16)])
+            self.assertEqual(manifest['glyphs'][0]['ink_bbox'], (1, 1, 6, 8))
+            self.assertIsNone(manifest['glyphs'][1]['ink_bbox'])
 
     def test_missing_glyph_clipping_and_unexpected_blank_fail_without_output(self):
         for mutation in [{'chars': ['가'], 'allow_empty': []}, {'cell_width': 2}, {'allow_empty': []}, {'chars': ['A', 'A'], 'allow_empty': []}]:

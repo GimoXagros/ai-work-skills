@@ -4,10 +4,10 @@
   <img src="logo.png" alt="AI Work Skills logo" width="560">
 </p>
 
-현재 Codex 환경에서 사용하는 **80개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
+현재 Codex 환경에서 사용하는 **81개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
 매니페스트 갱신일은 **2026-12-24**이며, 전체 판정과 제한 사항은 [REVIEW.md](REVIEW.md)에 정리되어 있습니다.
 
-**80개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 59개와 고정 upstream 21개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
+**81개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 60개와 고정 upstream 21개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
 
 [영상 분석·효과음·제작 비용 및 QA](docs/MEDIA.md) · [소담이·소율이의 릴스 제작 흐름](docs/MEDIA_WORKFLOW.md)
 
@@ -27,6 +27,7 @@
 | 품질·분석 | `frontend-testing-debugging`, `log-analyzer` |
 | 지식 관리 | `akm-workflow` |
 | LLM API 설정 | `free-llm-apis` |
+| 공개 질문에 대한 선택형 외부 자문 | [`antigravity-consult`](docs/ANTIGRAVITY.md) |
 | SNS·Instagram | `ig-audit`, `ig-caption`, `ig-carousel`, `ig-comment`, `ig-dm`, `ig-human`, `ig-plan`, `ig-profile`, `ig-reel`, `ig-reply`, `ig-repurpose`, `ig-story`, `ig-viral` |
 | 한국어 윤문 | `humanize-korean` |
 | 패치 QA·프로젝트·실행 | `kr-patch-qa`, `create-kr-patch-template`, `emucap` |
@@ -53,7 +54,7 @@
 
 ## 설치
 
-Git과 Python 3.10 이상을 준비합니다. 선택 사항인 글리프 생성 도구(`setup_tools.py`)에는 보안 수정된 Pillow를 위해 Python 3.11 이상이 필요합니다. 공개 저장소이므로 GitHub 로그인은 필요하지 않습니다.
+Git과 Python 3.10 이상을 준비합니다. 선택 사항인 글리프 생성 도구(`setup_tools.py`)에는 HarfBuzz를 위해 Python 3.11 이상이 필요합니다. 공개 저장소이므로 GitHub 로그인은 필요하지 않습니다.
 
 ```powershell
 git clone --branch main https://github.com/GimoXagros/ai-work-skills.git
@@ -64,10 +65,11 @@ python setup_tools.py
 python setup_integrations.py --install --plugins --user-path
 ```
 
-이 체크아웃은 80개 스킬을 관리합니다. 직전 태그 배포 내용은 [v2026.12.20.1 릴리스](https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1)와 [배포 기록](RELEASE_NOTES_v2026.12.20.1.md)에서 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
+이 체크아웃은 81개 스킬을 관리합니다. [최신 배포 기록](https://github.com/GimoXagros/ai-work-skills/releases/latest)에서 태그별 변경 내용과 검증 범위를 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
-`setup_tools.py`는 글리프 생성에 필요한 Pillow와 fontTools를 저장소의 `.venv`에 설치합니다.
+`setup_tools.py`는 글리프 생성에 필요한 uharfbuzz, PyPNG와 fontTools를 저장소의 `.venv`에 설치합니다.
+[Pillow 보안 공지](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)에 따라 글리프 도구 1.1.0에서 Pillow 의존성을 제거했습니다. 이전 환경에 설치된 Pillow는 자동으로 삭제되지 않습니다. 새 체크아웃에서 전용 환경을 만들거나 기존 전용 환경에서 다른 패키지가 사용하지 않는지 확인한 뒤 제거합니다. 새 렌더러는 글자 모양과 폭이 달라질 수 있으므로 기존 아틀라스와 픽셀을 비교한 뒤 교체합니다.
 설치 후 목록이 바로 갱신되지 않으면 Codex를 다시 시작합니다.
 
 다른 위치에 설치하려면 다음처럼 지정합니다.

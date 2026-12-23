@@ -84,8 +84,8 @@
       "source": "bundled",
       "path": "skills/image-glyph-generator",
       "status": "custom",
-      "version": "1.0.1",
-      "note": "Fixed-cell font rasterizer with coverage and clipping checks. Patched glyph dependencies require Python 3.11+; vulnerable Python 3.10 fallback removed.",
+      "version": "1.1.0",
+      "note": "Fixed-cell outline rasterization with HarfBuzz and PyPNG on Python 3.11+. Recheck pixel alignment when migrating existing atlases.",
       "tool_requirements": "skills/image-glyph-generator/requirements.txt"
     },
     {
@@ -820,6 +820,15 @@
       "upstream_repo": "rany2/edge-tts",
       "upstream_ref": "eae23b11ee3924134bcaa4c6fdd09bfcbba309d3",
       "note": "Online speech safety and selection guide only. No service access or automatic installation."
+    },
+    {
+      "name": "antigravity-consult",
+      "requested_name": "antigravity-consult",
+      "source": "bundled",
+      "path": "skills/antigravity-consult",
+      "status": "custom",
+      "version": "2026.12.24.1",
+      "note": "Independent opt-in helper for Google's separately installed agy 1.6.3. Personal Free OAuth only. No runtime or credentials bundled."
     }
   ],
   "retired_skills": [

@@ -1,6 +1,6 @@
 # 저장소 전체 관리 목록
 
-기준: 2026-12-24. 독립 스킬 **80개** = 번들 **59개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
+기준: 2026-12-24. 독립 스킬 **81개** = 번들 **60개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
 
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | `akm-workflow` | `skills/akm-workflow` | `1.2.0` |
 | `gba-pointer-fixer` | `skills/gba-pointer-fixer` | `1.0.0` |
 | `binary-re` | `skills/binary-re` | `1.2.0` |
-| `image-glyph-generator` | `skills/image-glyph-generator` | `1.0.1` |
+| `image-glyph-generator` | `skills/image-glyph-generator` | `1.1.0` |
 | `encoding-mapper` | `skills/encoding-mapper` | `1.0.0` |
 | `nftr-font-editor` | `skills/nftr-font-editor` | `1.0.0` |
 | `ws-tile-compressor` | `skills/ws-tile-compressor` | `1.0.0` |
@@ -89,5 +89,6 @@
 | `ig-viral` | `skills/ig-viral` / Jakeschincariol/instagram-agent-skill | `2026.10.22.1` |
 | `media-review` | `skills/media-review` | `2026.12.24.1` |
 | `edge-tts` | `skills/edge-tts` | `2026.12.24.1` |
+| `antigravity-consult` | [`skills/antigravity-consult`](ANTIGRAVITY.md) | `2026.12.24.1` |
 
 SNS 역할·설치 선택과 도구의 한계: [SNS_SKILLS.md](SNS_SKILLS.md).

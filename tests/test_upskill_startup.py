@@ -74,7 +74,10 @@ class StartupTests(unittest.TestCase):
     def test_no_empty_success(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t)
-            args=SimpleNamespace(repo=ROOT,state=root/"state",codex=Path(__file__),standalone=False)
+            repo=root/"repo"
+            (repo/".git").mkdir(parents=True)
+            (repo/"skills-lock.json").write_text('{"skills":[{"name":"example"}]}')
+            args=SimpleNamespace(repo=repo,state=root/"state",codex=Path(__file__),standalone=False)
             (root/"skills").mkdir()
             def limited(cmd, **kwargs):
                 Path(cmd[cmd.index("--output-last-message")+1]).write_text("Review blocked")
