@@ -11,6 +11,24 @@ import setup_local_cli as cli
 from verify_hook_trust import recent_samples
 
 
+class CliPinTests(unittest.TestCase):
+    def test_cli_and_native_packages_share_the_exact_release(self):
+        folder = cli.ROOT / 'tools/cli'
+        version = json.loads((folder / 'package.json').read_text())['dependencies']['@openai/codex']
+        packages = json.loads((folder / 'package-lock.json').read_text())['packages']
+        self.assertRegex(version, r'^\d+\.\d+\.\d+$')
+        self.assertEqual(packages['']['dependencies']['@openai/codex'], version)
+        wrapper = packages['node_modules/@openai/codex']
+        self.assertEqual(wrapper['version'], version)
+        self.assertIn('@openai/codex-win32-x64', wrapper['optionalDependencies'])
+        for name, spec in wrapper['optionalDependencies'].items():
+            native = packages['node_modules/' + name]
+            expected = version + '-' + name.removeprefix('@openai/codex-')
+            self.assertEqual(spec, 'npm:@openai/codex@' + expected)
+            self.assertEqual(native['version'], expected)
+            self.assertTrue(native['integrity'].startswith('sha512-'))
+
+
 class TimingTests(unittest.TestCase):
     def test_failures_are_scoped_and_reset_by_success(self):
         with closing(sqlite3.connect(":memory:")) as db:
