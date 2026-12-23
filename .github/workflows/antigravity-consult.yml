@@ -5,6 +5,9 @@ on:
       - '.github/workflows/antigravity-consult.yml'
       - 'skills/antigravity-consult/**'
       - 'tests/test_antigravity.py'
+      - 'skills/image-glyph-generator/**'
+      - 'tests/test_retro_helpers.py'
+      - 'setup_tools.py'
 
 permissions:
   contents: read
@@ -22,6 +25,12 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_antigravity.py' -v
           python3 -m unittest discover -s tests -p 'test_upskill_startup.py' -v
           python3 install.py --offline --dest "$RUNNER_TEMP/skills" --skill antigravity-consult
+      - name: Check Pillow-free glyph generation
+        run: |
+          python3 setup_tools.py
+          .venv/bin/python -m pip check
+          .venv/bin/python -c "import importlib.util; assert importlib.util.find_spec('PIL') is None"
+          .venv/bin/python -m unittest discover -s tests -p 'test_retro_helpers.py' -v
       - name: Verify official Linux x64 package without signing in
         working-directory: ${{ runner.temp }}
         run: |
