@@ -1,11 +1,31 @@
 import hashlib
 import json
 from pathlib import Path
+import sqlite3
 import tempfile
+from contextlib import closing
 import unittest
 from unittest.mock import patch
 
 import setup_local_cli as cli
+from verify_hook_trust import recent_samples
+
+
+class TimingTests(unittest.TestCase):
+    def test_failures_are_scoped_and_reset_by_success(self):
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("CREATE TABLE logs(id INTEGER PRIMARY KEY, target, ts, thread_id, feedback_log_body)")
+            def add(ts, thread, event, status):
+                body = f'event="{event}" source="plugin" plugin="ponytail" status={status}'
+                db.execute("INSERT INTO logs VALUES(NULL,'codex_hook_timing',?,?,?)", (ts, thread, body))
+            for ts, thread in enumerate(["old", "a", "a", "b"]):
+                add(ts, thread, "SessionStart", "Failed failed=true")
+            add(4, "c", "SubagentStart", "Completed failed=false")
+            key = ("ponytail", "SessionStart")
+            self.assertEqual(recent_samples(db, 1)[key]["streak"], {"a", "b"})
+            add(5, "d", "SessionStart", "Completed failed=false")
+            item = recent_samples(db, 1)[key]
+            self.assertEqual((item["total"], item["failures"], item["streak"]), (4, 3, set()))
 
 
 class HookProfileTests(unittest.TestCase):

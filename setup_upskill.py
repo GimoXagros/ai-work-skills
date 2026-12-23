@@ -88,7 +88,7 @@ def install(home):
         raise ValueError("Use a stable Git checkout of ai-work-skills, not a temporary ZIP.")
     codex, pinned = codex_binary(home)
     # A distinct versioned command path means changed executable content gets a new trust review.
-    files = (RUNNER, PROMPT)
+    files = (RUNNER, PROMPT, ROOT / "skills/improve-system/SKILL.md")
     digest = hashlib.sha256(b"\0".join(p.read_bytes() for p in files)).hexdigest()[:16]
     state = home / "ai-work-skills-upskill"
     target = state / "versions" / digest

@@ -49,19 +49,38 @@ class StartupTests(unittest.TestCase):
             root=Path(t);repo=root/"repo";repo.mkdir();(repo/".git").mkdir()
             exe=root/"codex.exe";exe.touch()
             args=SimpleNamespace(repo=repo,state=root/"state",codex=exe,standalone=False)
+            (repo/"skills-lock.json").write_text('{"skills":[{"name":"example"}]}')
+            for folder in ("example","backup"):
+                doc=root/"skills"/folder/"SKILL.md"
+                doc.parent.mkdir(parents=True)
+                doc.write_text("---\nname: example\n---\nPRIVATE TEXT")
             def fake(cmd, **kwargs):
+                self.assertIn("# Improve System",kwargs["input"])
+                self.assertIn('"duplicate_names": {"example": 2}',kwargs["input"])
+                self.assertNotIn("PRIVATE TEXT",kwargs["input"])
                 self.assertIn("read-only",cmd)
                 self.assertIn("never",cmd)
                 self.assertTrue(kwargs["env"][runner.CHILD_MARKER])
                 self.assertNotIn("--dangerously-bypass-approvals-and-sandbox",cmd)
                 self.assertEqual(kwargs["cwd"],repo)
-                Path(cmd[cmd.index("--output-last-message")+1]).write_text("Synthetic report")
+                Path(cmd[cmd.index("--output-last-message")+1]).write_text("설치 일치 1/1 example",encoding="utf-8")
                 return SimpleNamespace(returncode=0)
             with patch.object(runner.subprocess,"run",side_effect=fake) as mock:
                 self.assertIn("ready",runner.run_review(args,EVENT,{}))
                 self.assertIn("CURRENT",runner.run_review(args,EVENT,{}))
                 self.assertEqual(mock.call_count,1)
             self.assertEqual(json.loads(next(args.state.glob("runs/*/status.json")).read_text())["status"],"complete")
+
+    def test_no_empty_success(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)
+            args=SimpleNamespace(repo=ROOT,state=root/"state",codex=Path(__file__),standalone=False)
+            (root/"skills").mkdir()
+            def limited(cmd, **kwargs):
+                Path(cmd[cmd.index("--output-last-message")+1]).write_text("Review blocked")
+                return SimpleNamespace(returncode=0)
+            with patch.object(runner.subprocess,"run",side_effect=limited):
+                self.assertIn("failed",runner.run_review(args,EVENT,{}))
 
 if __name__=="__main__":
     unittest.main()
