@@ -4,10 +4,10 @@
   <img src="logo.png" alt="AI Work Skills logo" width="560">
 </p>
 
-현재 Codex 환경에서 사용하는 **87개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
+현재 Codex 환경에서 사용하는 **95개 스킬**(은퇴 항목 2개 제외)을 동일한 버전으로 설치하는 공개 저장소입니다.
 매니페스트 갱신일은 **2026-12-27**이며, 전체 판정과 제한 사항은 [REVIEW.md](REVIEW.md)에 정리되어 있습니다.
 
-**87개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 62개와 고정 upstream 25개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
+**95개 모두 이 저장소의 관리 대상**입니다. 기존 스킬과 `free-llm-apis`, `humanize-korean`은 모두 [skills-lock.json](skills-lock.json)에 등록되어 기본 설치·업데이트·선택 설치·변경 전 백업에 같은 설치기를 사용합니다. 현재 구성은 저장소 번들 62개와 고정 upstream 33개이며, [전체 관리 목록](docs/MANAGED_SKILLS.md)에서 확인할 수 있습니다. `python install.py --list`는 저장소 관리 총수와 선택된 항목 수를 구분해서 표시합니다. 과거 문서의 15개와 28개는 각 검토 당시 수치입니다.
 
 [영상 분석·효과음·제작 비용 및 QA](docs/MEDIA.md) · [소담이·소율이의 릴스 제작 흐름](docs/MEDIA_WORKFLOW.md)
 
@@ -25,6 +25,7 @@
 |---|---|
 | 계획·요구사항 | `exec-plan`, `deep-interview` |
 | [웹 디자인](docs/WEB_DESIGN.md) | `astryx`, `hallmark`, `21st-ui`, `hairline-create`, `hairline-adopt`, `unslop` |
+| [창작·시각화·쇼츠](docs/CREATIVE_SKILLS.md) | `antialgorithm`, `scrolltide-ai-studio`, `visualize`, `captions`, `cartoon-3d-short`, `minecraft-shorts`, `minecraft-story`, `sprite-stacking` |
 | 품질·분석 | `frontend-testing-debugging`, `log-analyzer` |
 | 지식 관리 | `akm-workflow` |
 | LLM API 설정 | `free-llm-apis` |
@@ -66,7 +67,7 @@ python setup_tools.py
 python setup_integrations.py --install --plugins --user-path
 ```
 
-이 체크아웃은 87개 스킬을 관리합니다. [최신 배포 기록](https://github.com/GimoXagros/ai-work-skills/releases/latest)에서 태그별 변경 내용과 검증 범위를 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
+이 체크아웃은 95개 스킬을 관리합니다. [최신 배포 기록](https://github.com/GimoXagros/ai-work-skills/releases/latest)에서 태그별 변경 내용과 검증 범위를 확인할 수 있습니다. 기존 작업 브랜치를 사용 중이라면 작업 내용을 보존한 뒤 `main`으로 전환하고 아래 업데이트 절차를 실행합니다.
 
 기본 설치 위치는 `$CODEX_HOME/skills`이며, 환경 변수가 없으면 `~/.codex/skills`입니다.
 `setup_tools.py`는 글리프 생성에 필요한 uharfbuzz, PyPNG와 fontTools를 저장소의 `.venv`에 설치합니다.

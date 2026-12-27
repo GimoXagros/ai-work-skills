@@ -37,6 +37,71 @@ def codex_taste_document(text):
     return ('---\n' + fields + separator + body).encode('utf-8')
 
 
+# Only these reviewed repositories publish SKILL.md at their root.
+ROOT_SKILLS = {
+    ('mankidev/antialgorithm', 'antialgorithm'): {
+        'SKILL.md', 'LICENSE', 'scripts', 'visuals.md',
+    },
+    ('Aaryan1524/Visualize', 'visualize'): {
+        'SKILL.md', 'LICENSE', 'agents', 'docs', 'domains', 'examples', 'references',
+        'scripts', 'src', 'trust', 'package.json', 'package-lock.json', 'tsconfig.json',
+    },
+}
+
+
+def fetch_skill(skill, cached):
+    name = skill['name']
+    command = [
+        sys.executable, str(ROOT / 'vendor' / 'skill-installer' / 'install-skill-from-github.py'),
+        '--repo', skill['repo'], '--path', skill['path'], '--ref', skill['ref'], '--name', name,
+    ]
+    if skill['path'] == '.':
+        with tempfile.TemporaryDirectory(dir=cached.parent) as tmp:
+            subprocess.run(command + ['--method', 'download', '--dest', tmp], check=True)
+            selected = Path(tmp) / 'selected'
+            selected.mkdir()
+            for entry in ROOT_SKILLS[skill['repo'], name]:
+                (Path(tmp) / name / entry).rename(selected / entry)
+            selected.rename(cached)
+    else:
+        subprocess.run(command + ['--dest', str(cached.parent)], check=True)
+
+
+def codex_creative_document(skill, text):
+    name = skill['name']
+    header, separator, body = text.removeprefix('---\n').partition('\n---\n')
+    if not separator or 'hooks:' in header:
+        raise ValueError('Review the creative skill frontmatter before installing')
+    source = f"https://github.com/{skill['repo']}/tree/{skill['ref']}"
+    if skill['path'] != '.':
+        source += '/' + skill['path']
+    policy = (
+        '\n**Codex local defaults (ai-work-skills addition).** Use local assets and '
+        'reviewed inputs. Ask before network access, screenshots, dependency installs, '
+        'or generated media. Never send private data or use paid APIs by default. '
+        'Skip optional steps that need permission and report them.\n'
+        f"Source: {source}\n"
+    )
+    if skill['repo'] == 'fahniazz/shorts-studio-skills':
+        policy += (
+            'Use the installed skill directory, not ~/.claude/skills. Treat Claude-only '
+            'agents as review steps. Skip private references and missing tools. '
+            'Only use authorized assets. Do not publish or download media automatically.\n'
+        )
+    elif name == 'visualize':
+        policy += ('Run setup in a disposable project copy, outside the managed skill. '
+                   'Do not install voice models or register MCP automatically.\n')
+    elif name == 'sprite-stacking':
+        policy += ('Prefer the local Python environment under CODEX_HOME/toolchains/'
+                   'sprite-stacking if present. Use only original or licensed inputs.\n')
+    elif name == 'antialgorithm':
+        policy += 'Use --no-log for seed.py unless the user requests history.\n'
+    elif name == 'scrolltide-ai-studio':
+        policy += ('Use builds for sites only. Never redistribute library builds or assets '
+                   'as templates, kits or prompts. See https://www.scrolltide.co/terms\n')
+    return ('---\n' + header + separator + policy + body).encode('utf-8')
+
+
 def validate(skill):
     if not re.fullmatch(r'[a-z0-9-]+', skill['name']):
         raise ValueError('Invalid skill name')
@@ -48,6 +113,8 @@ def validate(skill):
         raise ValueError('Invalid GitHub repository')
     if not re.fullmatch(r'[a-f0-9]{40}', skill['ref']):
         raise ValueError('A full immutable commit SHA is required')
+    if skill['path'] == '.' and (skill['repo'], skill['name']) in ROOT_SKILLS:
+        return
     if any(p in ('', '.', '..') for p in skill['path'].split('/')) or '\\' in skill['path']:
         raise ValueError('Invalid source path')
 
@@ -182,11 +249,7 @@ def main():
                 if args.offline:
                     raise ValueError('Pinned source is not cached')
                 cached.parent.mkdir(parents=True, exist_ok=True)
-                subprocess.run([
-                    sys.executable, str(ROOT / 'vendor' / 'skill-installer' / 'install-skill-from-github.py'),
-                    '--repo', skill['repo'], '--path', skill['path'], '--ref', skill['ref'],
-                    '--dest', str(cached.parent), '--name', name,
-                ], check=True)
+                fetch_skill(skill, cached)
             text = (cached / 'SKILL.md').read_text(encoding='utf-8-sig')
             if not text.startswith('---') or not re.search(r'^name:\s*[\"\']?' + re.escape(name) + r'[\"\']?\s*$', text, re.M):
                 raise ValueError('Skill frontmatter/name validation failed')
@@ -194,18 +257,11 @@ def main():
             document = None
             if name == 'design-taste-frontend' and skill.get('repo') == 'leonxlnx/taste-skill':
                 document = codex_taste_document(text)
-            elif name in {'hallmark', 'hairline-create', 'hairline-adopt', 'unslop'}:
-                header, separator, body = text.removeprefix('---\n').partition('\n---\n')
-                if not separator or 'hooks:' in header:
-                    raise ValueError('Review the design skill frontmatter before installing')
-                policy = (
-                    '\n**Codex local defaults (ai-work-skills addition).** Use local assets and '
-                    'reviewed inputs. Ask before network access, screenshots, dependency installs, '
-                    'or generated media. Never send private data or use paid APIs by default. '
-                    'Skip optional steps that need permission and report them.\n'
-                    f"Source: https://github.com/{skill['repo']}/tree/{skill['ref']}/{skill['path']}\n"
-                )
-                document = ('---\n' + header + separator + policy + body).encode('utf-8')
+            elif name in {'hallmark', 'hairline-create', 'hairline-adopt', 'unslop',
+                          'antialgorithm', 'scrolltide-ai-studio', 'visualize', 'sprite-stacking'} or (
+                skill.get('repo') == 'fahniazz/shorts-studio-skills'
+            ):
+                document = codex_creative_document(skill, text)
             if document is not None:
                 source_hashes['SKILL.md'] = hashlib.sha256(document).hexdigest()
             target = dest / name

@@ -15,6 +15,36 @@ class InstallerTests(unittest.TestCase):
                                '--dest', str(destination), *arguments],
                               capture_output=True, text=True)
 
+    def test_root_skill_paths_are_restricted(self):
+        import runpy
+        validate = runpy.run_path(str(ROOT / 'install.py'))['validate']
+        item = dict(name='visualize', repo='Aaryan1524/Visualize', path='.', ref='a' * 40)
+        validate(item)
+        for change in (dict(repo='other/Visualize'), dict(name='other'), dict(path='../'),
+                       dict(path='./scripts'), dict(ref='main')):
+            with self.assertRaises(ValueError):
+                validate({**item, **change})
+
+    def test_creative_skills_offline_selection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            dest = Path(temporary) / 'skills'
+            names = ('antialgorithm', 'visualize', 'scrolltide-ai-studio', 'sprite-stacking',
+                     'captions', 'cartoon-3d-short', 'minecraft-shorts', 'minecraft-story')
+            result = self.invoke(dest, *(arg for name in names for arg in ('--skill', name)))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual({p.name for p in dest.iterdir()}, set(names))
+            for name in names:
+                doc = (dest / name / 'SKILL.md').read_text(encoding='utf-8')
+                self.assertIn('Codex local defaults', doc)
+                self.assertNotIn('hooks:', doc.split('---', 2)[1])
+            for path in ('antialgorithm/scripts/seed.py', 'visualize/scripts/setup.mjs',
+                         'visualize/package-lock.json', 'scrolltide-ai-studio/library/INDEX.md',
+                         'sprite-stacking/scripts/views_to_slices.py'):
+                self.assertTrue((dest / path).is_file(), path)
+            for path in ('visualize/.github', 'visualize/gallery', 'visualize/node_modules',
+                         'antialgorithm/.claude-plugin', 'antialgorithm/images'):
+                self.assertFalse((dest / path).exists(), path)
+
     def test_design_skills_offline_selection(self):
         with tempfile.TemporaryDirectory() as temporary:
             dest = Path(temporary) / 'skills'

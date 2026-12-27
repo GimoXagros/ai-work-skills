@@ -1,6 +1,6 @@
 # 저장소 전체 관리 목록
 
-기준: 2026-12-27. 독립 스킬 **87개** = 번들 **62개** + 고정 upstream **25개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
+기준: 2026-12-27. 독립 스킬 **95개** = 번들 **62개** + 고정 upstream **33개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
 
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
@@ -96,5 +96,13 @@
 | `hairline-create` | [`lucasmarkes/hairline/skills/hairline-create`](WEB_DESIGN.md) | `034f4bf9902c6adcf3cf39d82f85e6010cb4e094` |
 | `hairline-adopt` | [`lucasmarkes/hairline/skills/hairline-adopt`](WEB_DESIGN.md) | `034f4bf9902c6adcf3cf39d82f85e6010cb4e094` |
 | `unslop` | [`heydamir/unslop/skills/unslop`](WEB_DESIGN.md) | `86c7e48a902b3ebab404a79489efdf16ae068773` |
+| `antialgorithm` | [`mankidev/antialgorithm`](CREATIVE_SKILLS.md) | `71e13cd50228f9191d941e969ed5cb4b3f952224` |
+| `scrolltide-ai-studio` | [`scrolltide/ai-studio-skill/skills/scrolltide-ai-studio`](CREATIVE_SKILLS.md) | `c8c10b236cb6be5ad3bb30e31b51bfe521ad23a8` |
+| `visualize` | [`Aaryan1524/Visualize`](CREATIVE_SKILLS.md) | `7acb74bc8aa800a1290f4f4fcf1f7b352c13e29b` |
+| `captions` | [`fahniazz/shorts-studio-skills/skills/captions`](CREATIVE_SKILLS.md) | `63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee` |
+| `cartoon-3d-short` | [`fahniazz/shorts-studio-skills/skills/cartoon-3d-short`](CREATIVE_SKILLS.md) | `63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee` |
+| `minecraft-shorts` | [`fahniazz/shorts-studio-skills/skills/minecraft-shorts`](CREATIVE_SKILLS.md) | `63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee` |
+| `minecraft-story` | [`fahniazz/shorts-studio-skills/skills/minecraft-story`](CREATIVE_SKILLS.md) | `63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee` |
+| `sprite-stacking` | [`danielwh2/sprite-stacking/skills/sprite-stacking`](CREATIVE_SKILLS.md) | `ff25a42226608bbe260a7e44b9a68554c56145b4` |
 
 SNS 역할·설치 선택과 도구의 한계: [SNS_SKILLS.md](SNS_SKILLS.md).

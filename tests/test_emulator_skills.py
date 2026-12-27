@@ -35,6 +35,8 @@ ADDED_AFTER_EMULATOR |= {
 }
 ADDED_AFTER_EMULATOR |= {'ig-audit', 'ig-caption', 'ig-carousel', 'ig-comment', 'ig-dm', 'ig-human', 'ig-plan', 'ig-profile', 'ig-reel', 'ig-reply', 'ig-repurpose', 'ig-story', 'ig-viral'}
 ADDED_AFTER_EMULATOR |= {'astryx', 'hallmark', '21st-ui', 'hairline-create', 'hairline-adopt', 'unslop'}
+ADDED_AFTER_EMULATOR |= {'antialgorithm', 'scrolltide-ai-studio', 'visualize', 'sprite-stacking',
+                         'captions', 'cartoon-3d-short', 'minecraft-shorts', 'minecraft-story'}
 SECTIONS = ['Purpose', 'When to Use', 'When Not to Use', 'Inputs', 'Workflow',
             'Evidence Requirements', 'Verification', 'Output', 'Guardrails']
 
