@@ -1,6 +1,6 @@
 # 저장소 전체 관리 목록
 
-기준: 2026-12-24. 독립 스킬 **81개** = 번들 **60개** + 고정 upstream **21개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
+기준: 2026-12-27. 독립 스킬 **87개** = 번들 **62개** + 고정 upstream **25개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
 
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
@@ -90,5 +90,11 @@
 | `media-review` | `skills/media-review` | `2026.12.24.1` |
 | `edge-tts` | `skills/edge-tts` | `2026.12.24.1` |
 | `antigravity-consult` | [`skills/antigravity-consult`](ANTIGRAVITY.md) | `2026.12.24.1` |
+| `astryx` | [`skills/astryx`](WEB_DESIGN.md) | `2026.12.27.1` |
+| `hallmark` | [`Nutlope/hallmark/skills/hallmark`](WEB_DESIGN.md) | `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` |
+| `21st-ui` | [`skills/21st-ui`](WEB_DESIGN.md) | `2026.12.27.1` |
+| `hairline-create` | [`lucasmarkes/hairline/skills/hairline-create`](WEB_DESIGN.md) | `034f4bf9902c6adcf3cf39d82f85e6010cb4e094` |
+| `hairline-adopt` | [`lucasmarkes/hairline/skills/hairline-adopt`](WEB_DESIGN.md) | `034f4bf9902c6adcf3cf39d82f85e6010cb4e094` |
+| `unslop` | [`heydamir/unslop/skills/unslop`](WEB_DESIGN.md) | `86c7e48a902b3ebab404a79489efdf16ae068773` |
 
 SNS 역할·설치 선택과 도구의 한계: [SNS_SKILLS.md](SNS_SKILLS.md).

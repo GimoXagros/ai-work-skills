@@ -34,6 +34,7 @@ ADDED_AFTER_EMULATOR |= {
     'media-review', 'edge-tts', 'antigravity-consult', 'headroom', 'graphify', 'yt-dlp', 'whisper', 'ffmpeg-local',
 }
 ADDED_AFTER_EMULATOR |= {'ig-audit', 'ig-caption', 'ig-carousel', 'ig-comment', 'ig-dm', 'ig-human', 'ig-plan', 'ig-profile', 'ig-reel', 'ig-reply', 'ig-repurpose', 'ig-story', 'ig-viral'}
+ADDED_AFTER_EMULATOR |= {'astryx', 'hallmark', '21st-ui', 'hairline-create', 'hairline-adopt', 'unslop'}
 SECTIONS = ['Purpose', 'When to Use', 'When Not to Use', 'Inputs', 'Workflow',
             'Evidence Requirements', 'Verification', 'Output', 'Guardrails']
 

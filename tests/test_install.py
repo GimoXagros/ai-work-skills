@@ -15,6 +15,22 @@ class InstallerTests(unittest.TestCase):
                                '--dest', str(destination), *arguments],
                               capture_output=True, text=True)
 
+    def test_design_skills_offline_selection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            dest = Path(temporary) / 'skills'
+            result = self.invoke(dest, '--skill', 'hairline-adopt', '--skill', 'hallmark', '--skill', 'unslop')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            expected = {'hairline-create', 'hairline-adopt', 'hallmark', 'unslop'}
+            self.assertEqual({p.name for p in dest.iterdir()}, expected)
+            for name in expected:
+                doc = (dest / name / 'SKILL.md').read_text(encoding='utf-8')
+                _, header, body = doc.split('---', 2)
+                self.assertIn('name: ' + name, header)
+                self.assertNotIn('hooks:', header)
+                self.assertEqual(body.count('Codex local defaults'), 1)
+                self.assertIn('https://github.com/', body)
+            self.assertTrue((dest / 'hairline-create' / 'read.mjs').is_file())
+
     def test_clean_install_and_repeat_all_skills(self):
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / 'skills'

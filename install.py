@@ -194,6 +194,19 @@ def main():
             document = None
             if name == 'design-taste-frontend' and skill.get('repo') == 'leonxlnx/taste-skill':
                 document = codex_taste_document(text)
+            elif name in {'hallmark', 'hairline-create', 'hairline-adopt', 'unslop'}:
+                header, separator, body = text.removeprefix('---\n').partition('\n---\n')
+                if not separator or 'hooks:' in header:
+                    raise ValueError('Review the design skill frontmatter before installing')
+                policy = (
+                    '\n**Codex local defaults (ai-work-skills addition).** Use local assets and '
+                    'reviewed inputs. Ask before network access, screenshots, dependency installs, '
+                    'or generated media. Never send private data or use paid APIs by default. '
+                    'Skip optional steps that need permission and report them.\n'
+                    f"Source: https://github.com/{skill['repo']}/tree/{skill['ref']}/{skill['path']}\n"
+                )
+                document = ('---\n' + header + separator + policy + body).encode('utf-8')
+            if document is not None:
                 source_hashes['SKILL.md'] = hashlib.sha256(document).hexdigest()
             target = dest / name
             if target.is_symlink() or (hasattr(target, 'is_junction') and target.is_junction()):

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-24",
+  "checked_at": "2026-12-27",
   "skills": [
     {
       "name": "exec-plan",
@@ -829,6 +829,67 @@
       "status": "custom",
       "version": "2026.12.24.1",
       "note": "Independent opt-in helper for Google's separately installed agy 1.6.3. Personal Free OAuth only. No runtime or credentials bundled."
+    },
+    {
+      "name": "astryx",
+      "requested_name": "astryx",
+      "path": "skills/astryx",
+      "source": "bundled",
+      "status": "custom",
+      "version": "2026.12.27.1",
+      "upstream_repo": "meta/astryx",
+      "upstream_ref": "ee049cfd2b2846ce46bf9e89be9e9b0d0337e2c7",
+      "note": "Local project CLI workflow. No global installer or automatic init."
+    },
+    {
+      "name": "hallmark",
+      "requested_name": "hallmark",
+      "path": "skills/hallmark",
+      "repo": "Nutlope/hallmark",
+      "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "status": "current",
+      "note": "MIT. Local design pass with Codex safety instructions."
+    },
+    {
+      "name": "21st-ui",
+      "requested_name": "21st-ui",
+      "path": "skills/21st-ui",
+      "source": "bundled",
+      "status": "custom",
+      "version": "2026.12.27.1",
+      "upstream_repo": "21st-dev/magic-mcp",
+      "upstream_ref": "d64bbc3047ffab8e35991da70fbccb271f5d9b34",
+      "note": "Optional read-only component discovery guide. No MCP registration or account access."
+    },
+    {
+      "name": "hairline-create",
+      "requested_name": "hairline-create",
+      "path": "skills/hairline-create",
+      "repo": "lucasmarkes/hairline",
+      "ref": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "status": "current",
+      "note": "MIT. Build and validate interactive line art locally."
+    },
+    {
+      "name": "hairline-adopt",
+      "requested_name": "hairline-adopt",
+      "path": "skills/hairline-adopt",
+      "repo": "lucasmarkes/hairline",
+      "ref": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "status": "current",
+      "requires": [
+        "hairline-create"
+      ],
+      "note": "MIT. Routes a user-supplied SVG to hairline-create."
+    },
+    {
+      "name": "unslop",
+      "requested_name": "unslop",
+      "path": "skills/unslop",
+      "repo": "heydamir/unslop",
+      "ref": "86c7e48a902b3ebab404a79489efdf16ae068773",
+      "status": "current",
+      "note": "CC-BY-4.0, Damir Sokolovsky. Codex local review instructions added."
     }
   ],
   "retired_skills": [
