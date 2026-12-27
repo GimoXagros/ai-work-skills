@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-24",
+  "checked_at": "2026-12-27",
   "skills": [
     {
       "name": "exec-plan",
@@ -829,6 +829,139 @@
       "status": "custom",
       "version": "2026.12.24.1",
       "note": "Independent opt-in helper for Google's separately installed agy 1.6.3. Personal Free OAuth only. No runtime or credentials bundled."
+    },
+    {
+      "name": "astryx",
+      "requested_name": "astryx",
+      "path": "skills/astryx",
+      "source": "bundled",
+      "status": "custom",
+      "version": "2026.12.27.1",
+      "upstream_repo": "meta/astryx",
+      "upstream_ref": "ee049cfd2b2846ce46bf9e89be9e9b0d0337e2c7",
+      "note": "Local project CLI workflow. No global installer or automatic init."
+    },
+    {
+      "name": "hallmark",
+      "requested_name": "hallmark",
+      "path": "skills/hallmark",
+      "repo": "Nutlope/hallmark",
+      "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "status": "current",
+      "note": "MIT. Local design pass with Codex safety instructions."
+    },
+    {
+      "name": "21st-ui",
+      "requested_name": "21st-ui",
+      "path": "skills/21st-ui",
+      "source": "bundled",
+      "status": "custom",
+      "version": "2026.12.27.1",
+      "upstream_repo": "21st-dev/magic-mcp",
+      "upstream_ref": "d64bbc3047ffab8e35991da70fbccb271f5d9b34",
+      "note": "Optional read-only component discovery guide. No MCP registration or account access."
+    },
+    {
+      "name": "hairline-create",
+      "requested_name": "hairline-create",
+      "path": "skills/hairline-create",
+      "repo": "lucasmarkes/hairline",
+      "ref": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "status": "current",
+      "note": "MIT. Build and validate interactive line art locally."
+    },
+    {
+      "name": "hairline-adopt",
+      "requested_name": "hairline-adopt",
+      "path": "skills/hairline-adopt",
+      "repo": "lucasmarkes/hairline",
+      "ref": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "status": "current",
+      "requires": [
+        "hairline-create"
+      ],
+      "note": "MIT. Routes a user-supplied SVG to hairline-create."
+    },
+    {
+      "name": "unslop",
+      "requested_name": "unslop",
+      "path": "skills/unslop",
+      "repo": "heydamir/unslop",
+      "ref": "86c7e48a902b3ebab404a79489efdf16ae068773",
+      "status": "current",
+      "note": "CC-BY-4.0, Damir Sokolovsky. Codex local review instructions added."
+    },
+    {
+      "name": "antialgorithm",
+      "repo": "mankidev/antialgorithm",
+      "path": ".",
+      "ref": "71e13cd50228f9191d941e969ed5cb4b3f952224",
+      "requested_name": "antialgorithm",
+      "status": "current",
+      "note": "MIT. Creative alternatives and local seed generation."
+    },
+    {
+      "name": "scrolltide-ai-studio",
+      "repo": "scrolltide/ai-studio-skill",
+      "path": "skills/scrolltide-ai-studio",
+      "ref": "c8c10b236cb6be5ad3bb30e31b51bfe521ad23a8",
+      "requested_name": "scrolltide-ai-studio",
+      "status": "current",
+      "note": "MIT instructions. Scrolltide library builds and assets have separate terms. Never redistribute as a kit."
+    },
+    {
+      "name": "visualize",
+      "repo": "Aaryan1524/Visualize",
+      "path": ".",
+      "ref": "7acb74bc8aa800a1290f4f4fcf1f7b352c13e29b",
+      "requested_name": "visualize",
+      "status": "current",
+      "note": "MIT. Visualize 5.0.0. Node 24+, optional browser checks. No voice model installed."
+    },
+    {
+      "name": "captions",
+      "repo": "fahniazz/shorts-studio-skills",
+      "path": "skills/captions",
+      "ref": "63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee",
+      "requested_name": "captions",
+      "status": "current",
+      "note": "MIT. Shorts Studio skill only. No automatic engine, assets or providers."
+    },
+    {
+      "name": "cartoon-3d-short",
+      "repo": "fahniazz/shorts-studio-skills",
+      "path": "skills/cartoon-3d-short",
+      "ref": "63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee",
+      "requested_name": "cartoon-3d-short",
+      "status": "current",
+      "note": "MIT. Shorts Studio skill only. No automatic engine, assets or providers."
+    },
+    {
+      "name": "minecraft-shorts",
+      "repo": "fahniazz/shorts-studio-skills",
+      "path": "skills/minecraft-shorts",
+      "ref": "63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee",
+      "requested_name": "minecraft-shorts",
+      "status": "current",
+      "note": "MIT. Shorts Studio skill only. No automatic engine, assets or providers."
+    },
+    {
+      "name": "minecraft-story",
+      "repo": "fahniazz/shorts-studio-skills",
+      "path": "skills/minecraft-story",
+      "ref": "63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee",
+      "requested_name": "minecraft-story",
+      "status": "current",
+      "note": "MIT. Shorts Studio skill only. No automatic engine, assets or providers."
+    },
+    {
+      "name": "sprite-stacking",
+      "repo": "danielwh2/sprite-stacking",
+      "path": "skills/sprite-stacking",
+      "ref": "ff25a42226608bbe260a7e44b9a68554c56145b4",
+      "requested_name": "sprite-stacking",
+      "status": "current",
+      "note": "MIT. Orthographic views to sprite slices. Local Python, NumPy and Pillow."
     }
   ],
   "retired_skills": [
