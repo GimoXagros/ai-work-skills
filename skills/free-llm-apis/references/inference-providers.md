@@ -368,4 +368,4 @@ Check eligibility and billing terms at the official site before signing up.
 - OVHcloud AI Endpoints 🇫🇷 — https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
 - Runcrate 🇺🇸 — https://www.runcrate.ai/dashboard/api-keys
 - SiliconFlow 🇨🇳 — https://cloud.siliconflow.cn/account/ak
-- Vaaya 🇺🇸 — https://vaaya.ai/free-llm-api/key
+- Vaaya (verify account eligibility, shared chat quota, routing fallback and separate embedding quota for qwen/qwen3-embedding-8b:free before use) 🇺🇸 — https://vaaya.ai/free-llm-api/key

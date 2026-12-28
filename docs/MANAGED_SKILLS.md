@@ -1,11 +1,11 @@
 # 저장소 전체 관리 목록
 
-기준: 2026-12-27. 독립 스킬 **95개** = 번들 **62개** + 고정 upstream **33개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
+기준: 2026-12-28. 독립 스킬 **95개** = 번들 **62개** + 고정 upstream **33개**. 공식 플러그인 5개와 GSD 생성 73개는 별도입니다. [통합 관리 안내](INTEGRATIONS.md).
 
 | 실제 스킬 이름 | 관리 원본 | 버전 또는 고정 커밋 |
 |---|---|---|
 | `exec-plan` | `skills/exec-plan` | `1.0.0` |
-| `deep-interview` | `Yeachan-Heo/oh-my-codex/skills/deep-interview` | `70e43888c2d7ac8404f6cc93f53b8e157f370444` |
+| `deep-interview` | `Yeachan-Heo/oh-my-codex/skills/deep-interview` | `c8fde41ae77622e5a939c7633fc9356c053db4a5` |
 | `frontend-testing-debugging` | `openai/plugins/plugins/build-web-apps/skills/frontend-testing-debugging` | `0722921d5542fc593105c27bd52630babd8b8c2a` |
 | `log-analyzer` | `skills/log-analyzer` | `3.1.0` |
 | `create-kr-patch` | `mcpads/create-retro-game-kr-patch/skills/create-kr-patch` | `4b360ab36399aea0c7dbd4ea1b5a0acec075726f` |
@@ -32,7 +32,7 @@
 | `arm7-arm946-jit-analyzer` | `skills/arm7-arm946-jit-analyzer` | `1.0.0` |
 | `v30mz-cpu-analyzer` | `skills/v30mz-cpu-analyzer` | `1.0.0` |
 | `wonderswan-hardware-analyzer` | `skills/wonderswan-hardware-analyzer` | `1.0.0` |
-| `free-llm-apis` | `skills/free-llm-apis` | `2026.12.20.1` |
+| `free-llm-apis` | `skills/free-llm-apis` | `2026.12.28.1` |
 | `humanize-korean` | `skills/humanize-korean` | `2.5.5-codex.1` |
 | `kr-patch-qa` | `skills/kr-patch-qa` | `1.0.0` |
 | `create-kr-patch-template` | `skills/create-kr-patch-template` | `1.0.0` |
@@ -41,7 +41,7 @@
 | `task-observer` | `skills/task-observer` | `2026.10.18.1` |
 | `improve-system` | `skills/improve-system` | `1.0.0` |
 | `karpathy-guidelines` | `multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines` | `2c606141936f1eeef17fa3043a72095b4765b9c2` |
-| `ui-ux-pro-max` | `skills/ui-ux-pro-max` | `2026.12.20.1` |
+| `ui-ux-pro-max` | `skills/ui-ux-pro-max` | `2026.12.28.1` |
 | `agent-browser` | `skills/agent-browser` | `2026.11.05.1` |
 | `design-taste-frontend` | `leonxlnx/taste-skill/skills/taste-skill` | `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb` |
 | `find-skills` | `vercel-labs/skills/skills/find-skills` | `248fea646fa7fdc2ebee05b7c083550047bc884b` |
@@ -65,7 +65,7 @@
 | `remotion-studio` | `remotion-dev/skills/skills/remotion-studio` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
 | `remotion-upgrade` | `remotion-dev/skills/skills/remotion-upgrade` | `2d814248b8204fd4ee081ec67a8d334f020a3b88` |
 | `headroom` | `skills/headroom` | `2026.12.20.1` |
-| `graphify` | `skills/graphify` | `2026.12.20.1` |
+| `graphify` | `skills/graphify` | `2026.12.28.1` |
 | `yt-dlp` | `skills/yt-dlp` | `2026.12.24.1` |
 | `whisper` | `skills/whisper` | `2026.12.24.1` |
 | `ffmpeg-local` | `skills/ffmpeg-local` | `2026.12.24.1` |

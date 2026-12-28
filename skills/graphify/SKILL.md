@@ -9,8 +9,8 @@ Run `graphify --help`. For deterministic local code analysis use `graphify updat
 
 ## Installation and provenance
 
-Reuse a working CLI. If it is missing, check the managed environment in `docs/INTEGRATIONS.md` first. For Graphify alone, use an isolated virtual environment and install only the Graphify package pinned in `integrations-lock.json` (currently `python -m pip install graphifyy==0.9.132`). Verify `graphify --help` in that environment.
+Reuse a working CLI. If it is missing, check the managed environment in `docs/INTEGRATIONS.md` first. For Graphify alone, use an isolated virtual environment and install only the Graphify package pinned in `integrations-lock.json` (currently `python -m pip install graphifyy==0.9.137`). Verify `graphify --help` in that environment.
 
 Reserve `python setup_integrations.py --install` for an explicitly requested full Windows x64 setup. It also installs unrelated tools and configures global GSD hooks unless `--skip-gsd` is set.
 
-This is an independently authored Codex routing skill. Upstream: https://github.com/Graphify-Labs/graphify/tree/2229fd5871a460d383406b889fe3ba1f7108a418. Runtime version and source audit pin are recorded separately in `integrations-lock.json`. Follow the host tool policy and user instructions.
+This is an independently authored Codex routing skill. Upstream: https://github.com/Graphify-Labs/graphify/tree/1ecd1cd3829bd02332ef0f11e3ea66ded9602560. Runtime version and source audit pin are recorded separately in `integrations-lock.json`. Follow the host tool policy and user instructions.

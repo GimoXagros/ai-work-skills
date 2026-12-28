@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-28",
   "requested_links": 28,
   "repositories": [
     {
@@ -82,14 +82,14 @@
     },
     {
       "repo": "Graphify-Labs/graphify",
-      "ref": "2229fd5871a460d383406b889fe3ba1f7108a418",
+      "ref": "1ecd1cd3829bd02332ef0f11e3ea66ded9602560",
       "url": "https://github.com/Graphify-Labs/graphify",
       "license": "Apache-2.0",
       "skills": [
         "graphify"
       ],
       "kind": "python",
-      "package": "graphifyy==0.9.132"
+      "package": "graphifyy==0.9.137"
     },
     {
       "repo": "headroomlabs-ai/headroom",
@@ -104,14 +104,14 @@
     },
     {
       "repo": "heygen-com/hyperframes",
-      "ref": "78f4432694ed91817a9be6b62e2c02fb46026855",
+      "ref": "dab047359998ab4202982707096d40d4f28e1cd0",
       "url": "https://github.com/heygen-com/hyperframes",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "npm",
-      "package": "hyperframes@0.10.63",
+      "package": "hyperframes@0.10.79",
       "plugin": "hyperframes",
-      "version": "0.10.63"
+      "version": "0.10.79"
     },
     {
       "repo": "iamneilroberts/claude-skills",
@@ -165,12 +165,12 @@
     },
     {
       "repo": "open-gsd/gsd-core",
-      "ref": "f42dd5f1c71c83bc920c39b214c6d7dc23dfb1a4",
+      "ref": "c155d2a20a4fab25fece28eb36655259b918cd8d",
       "url": "https://github.com/open-gsd/gsd-core",
       "license": "MIT",
       "skills": [],
       "kind": "npm",
-      "package": "@opengsd/gsd-core@1.25.0"
+      "package": "@opengsd/gsd-core@1.26.0"
     },
     {
       "repo": "openai/whisper",
@@ -206,13 +206,13 @@
     },
     {
       "repo": "thedotmack/claude-mem",
-      "ref": "4e68cae8bef99984aeb44fea2e7a7d85d44276ad",
+      "ref": "8c2eb9badc2a66b34d69ab1a4b3a9459cdc4b7f1",
       "url": "https://github.com/thedotmack/claude-mem",
       "license": "Apache-2.0",
       "skills": [],
       "kind": "skills",
       "plugin": "claude-mem",
-      "version": "17.18.1"
+      "version": "18.0.1"
     },
     {
       "repo": "vercel-labs/agent-browser",

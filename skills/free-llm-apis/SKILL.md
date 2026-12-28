@@ -13,6 +13,7 @@ Help users select and configure a currently available no-cost tier. Provider cat
 2. Treat the reference files as setup starting points. Before recommending a provider, check its official pricing, model/deprecation documentation and account-specific quota page. Record the check date and distinguish recurring free quota, trial credits, paid models and unverified claims.
 3. Verify the exact endpoint, supported API/SDK and model ID before generating runnable code. If current evidence is unavailable, label the option unverified instead of quoting old limits.
 4. Recommend one or two options supported by those checks. Do not create accounts, add billing, obtain secrets, or change a running agent's provider merely by installing this skill.
+5. For sensitive prompts, check regional terms, retention, training use and downstream hosts before choosing any free or routed endpoint. Keep private content local when the processing policy is unclear.
 
 ### Provider categories
 
@@ -59,6 +60,6 @@ Set these environment variables locally from the verified provider setup. Use th
 - "Limits undocumented" = the provider doesn't publish rate limits.
 - Don't hardcode API keys. Use environment variables or a secrets manager.
 
-## Catalog review 2026-12-20
+## Catalog review 2026-12-28
 
 The upstream catalog distinguishes native endpoints from OpenAI-compatible endpoints. Do not use a native API URL with the OpenAI SDK unless official documentation confirms compatibility. Model availability and free quotas remain live checks, not guaranteed snapshots.

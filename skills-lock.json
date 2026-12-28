@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-27",
+  "checked_at": "2026-12-28",
   "skills": [
     {
       "name": "exec-plan",
@@ -16,7 +16,7 @@
       "requested_name": "deep-interview",
       "repo": "Yeachan-Heo/oh-my-codex",
       "path": "skills/deep-interview",
-      "ref": "70e43888c2d7ac8404f6cc93f53b8e157f370444",
+      "ref": "c8fde41ae77622e5a939c7633fc9356c053db4a5",
       "status": "current",
       "note": "Current upstream skill. Basic questioning has a native fallback; OMX state and handoff features require the OMX runtime."
     },
@@ -271,10 +271,10 @@
       "path": "skills/free-llm-apis",
       "status": "adapted",
       "upstream_repo": "mnfst/awesome-free-llm-apis",
-      "upstream_ref": "bf201c51ade2300107bc46f136bb68386a585a26",
+      "upstream_ref": "6e244868c39cc2b2bad6006959caa4f32472a2fc",
       "license": "CC0-1.0",
-      "note": "Upstream catalog reviewed 2026-10-25; Gonka Broker added as an unverified candidate. Live official pricing/model checks remain required; no provider API called.",
-      "version": "2026.12.20.1"
+      "note": "Upstream catalog reviewed 2026-12-28; added routing privacy checks and Vaaya embedding guidance. Live official pricing/model checks remain required; no provider API called.",
+      "version": "2026.12.28.1"
     },
     {
       "name": "humanize-korean",
@@ -363,9 +363,9 @@
       "source": "bundled",
       "path": "skills/ui-ux-pro-max",
       "status": "adapted",
-      "version": "2026.12.20.1",
+      "version": "2026.12.28.1",
       "upstream_repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "upstream_ref": "8e8e3f93225267bf1e3fc11809c111a8e289f943",
+      "upstream_ref": "336a501bafa5d34c3d91f39b45d35636d410252b",
       "note": "Codex portability adaptation; source attribution and scope retained."
     },
     {
@@ -580,9 +580,9 @@
       "source": "bundled",
       "path": "skills/graphify",
       "status": "custom",
-      "version": "2026.12.20.1",
+      "version": "2026.12.28.1",
       "upstream_repo": "Graphify-Labs/graphify",
-      "upstream_ref": "2229fd5871a460d383406b889fe3ba1f7108a418",
+      "upstream_ref": "1ecd1cd3829bd02332ef0f11e3ea66ded9602560",
       "note": "Independent scoped CLI routing skill; runtime installed separately."
     },
     {

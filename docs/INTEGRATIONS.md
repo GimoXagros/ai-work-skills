@@ -43,7 +43,7 @@ CODEX_HOME을 사용하는 경우 위 `.codex` 대신 해당 경로를 사용합
 
 - `skills-lock.json`: 독립 스킬 95개(번들 62개 + 고정 upstream 33개). 같은 설치기·변경 전 백업·파일 해시 검증을 적용합니다.
 - `.agents/plugins/marketplace.json`: ECC, Claude-Mem, Ponytail, Superpowers, HyperFrames의 공식 Codex 플러그인 5개. 원본 커밋을 고정하고 Codex 설치기로 관리합니다.
-- GSD Core 1.25.0의 격리된 Codex 로컬 설치에서 스킬 73개와 업데이트 확인 훅을 확인했습니다. 독립 스킬 95개에 포함하지 않습니다.
+- GSD Core 1.26.0의 Windows Codex 설치에서 스킬 73개와 업데이트 확인 훅을 확인했습니다. 독립 스킬 95개에 포함하지 않습니다.
 - `integrations-lock.json`: 요청 원본 전체의 검토 커밋과 실행 패키지 버전을 기록합니다. 소스 HEAD와 패키지 배포 버전은 별도입니다.
 - `tools/npm/package-lock.json`: npm 하위 의존성의 버전·무결성 값을 보존합니다. Python은 최상위 버전 고정이며 하위 의존성 전체를 모든 PC에서 동일하게 잠그지는 않습니다.
 
@@ -54,7 +54,7 @@ CODEX_HOME을 사용하는 경우 위 `.codex` 대신 해당 경로를 사용합
 | 요청 | 반영 방식 | 사용 조건·검증 범위 |
 |---|---|---|
 | Headroom | CLI 0.46.0 + 독립 안내 스킬 | proxy/code/mcp extras 설치. 버전 확인. 프록시 전환·대화 수집·서비스 자동 시작은 하지 않음 |
-| Claude-Mem | 공식 Codex 플러그인 17.18.1 | 패키지 등록 확인. 메모리 provider 설정과 훅 신뢰·실제 수집은 별도 |
+| Claude-Mem | 공식 Codex 플러그인 18.0.1 | 기존 설정과 메모리 DB를 보존하고 워커 초기화와 MCP 준비 상태를 확인했습니다. 개인 기록 수집은 별도 선택 사항입니다. |
 | claude-code-setup | claude-automation-recommender | Claude Code 자동화 추천 안내. Codex 설정 자동 전환 기능으로 표시하지 않음 |
 | task-observer | Codex용 수정 번들 | 명시적인 회고·관찰 요청으로 범위 제한. 자동 영구 메모리/주간 작업 생성 제거, CC BY 4.0 출처 유지 |
 | ECC | 공식 Codex 플러그인 2.2.3 | 원본 플러그인 스킬 제공. 모든 workflow/MCP 서버의 실제 실행 검증은 아님 |
@@ -64,18 +64,18 @@ CODEX_HOME을 사용하는 경우 위 `.codex` 대신 해당 경로를 사용합
 | Firecrawl | build 스킬 5개 + CLI 1.32.0 | CLI 버전 확인. 호스팅 API 로그인/키는 별도, self-host 서버 배포는 포함하지 않음 |
 | kr-patch-qa | 기존 독립 Codex 래퍼 유지 | 원본 HEAD가 기존 pin과 동일. 외부 QA 표준 링크 유지 |
 | agent-browser | 수정 스킬 + CLI 0.45.1 | 실행 파일·버전 확인. 호스트 브라우저 도구 정책 우선, 실제 브라우저 세션 검증은 아님 |
-| GSD Core | CLI 1.25.0 + 공식 Codex 변환 설치 | 로컬 설치에서 73개 스킬 확인. 다른 런타임 탐색 경로와 일부 Claude 복구 문구가 남아 있어 실패 시 Codex 설치 명령 사용 |
+| GSD Core | CLI 1.26.0 + 공식 Codex 변환 설치 | 로컬 설치에서 73개 스킬 확인. 다른 런타임 탐색 경로와 일부 Claude 복구 문구가 남아 있어 실패 시 Codex 설치 명령 사용 |
 | taste-skill | design-taste-frontend 고정 다운로드 | 2.6의 Claude 전용 Stop 훅을 제외해 설치. 브라우저 시각 검사는 별도 |
 | find-skills | 고정 다운로드 | 원본 안내 스킬 |
 | mcp-builder | 고정 다운로드 | 포함된 라이선스 보존 |
 | Superpowers | 공식 Codex 플러그인 7.1.0 | 설치·등록 확인, 모든 다단계 workflow 검증은 아님 |
 | frontend-design | 고정 다운로드 | 포함된 라이선스 보존 |
 | Remotion | 12개 스킬 4.0.551 고정 다운로드 | 프로젝트별 Remotion 패키지 설치나 영상 렌더는 별도 |
-| HyperFrames | 공식 플러그인 + CLI 0.10.63 | Windows 긴 경로 설치 보완, 버전 확인. 영상 렌더는 별도 |
+| HyperFrames | 공식 플러그인 + CLI 0.10.79 | Windows 긴 경로 설치 보완, 버전 확인. 영상 렌더는 별도 |
 | yt-dlp | CLI 2026.12.12 + 독립 안내 스킬 | 버전 확인. 사용자 콘텐츠 다운로드는 하지 않음 |
 | Whisper | 패키지 20250625 + 독립 안내 스킬 | CLI import/help 성공. 모델 가중치 다운로드·전사 정확도 검증은 별도 |
 | FFmpeg | 9.0.2 Windows essentials + 독립 안내 스킬 | 공식 다운로드 페이지가 안내하는 Gyan 빌드 SHA-256 검증. 합성 영상 1초 encode/probe/full decode 성공 |
-| Graphify | graphifyy 0.9.132 + 독립 안내 스킬 | log-analyzer에서 노드 34개, 간선 33개 생성. 전역 always-on AGENTS.md·훅 대신 요청별 실행 |
+| Graphify | graphifyy 0.9.137 + 독립 안내 스킬 | log-analyzer에서 노드 34개, 간선 33개 생성. 전역 always-on AGENTS.md·훅 대신 요청별 실행 |
 
 ## 설치와 활성화의 구분
 
