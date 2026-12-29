@@ -1,3 +1,7 @@
+# 2026-12-29 HyperFrames 교차 검증
+
+[Windows 설정과 Linux 실행 기록](docs/HYPERFRAMES.md)을 추가했다. HyperFrames 0.10.63과 0.10.79 모두 일반 권한 Windows에서 파일 심볼릭 링크 검사 2개를 통과했다. Windows가 건너뛰는 FFmpeg·FFprobe 입력 제한 검사를 포함해 Ubuntu에서 각 17개를 통과했다.
+
 # 2026-12-27 창작·시각화·쇼츠 스킬 검토
 
 [5개 프로젝트의 스킬 8개](docs/CREATIVE_SKILLS.md)를 원본 커밋에 고정했다. 총 95개 중 62개는 번들, 33개는 고정 원본이다. Scrolltide 빌드와 에셋은 배포본에 넣지 않는다.
@@ -193,7 +197,7 @@ All requested checks completed on 2026-09-19 Asia/Seoul (backup timestamps use U
 | source preservation | PASS | installer/setup/vendor/retired/other bundled skills/old fixtures unchanged |
 | git diff --check | PASS | final staged change set checked before commit |
 
-Installed destination: `$CODEX_HOME/skills/log-analyzer`, resolved on this PC to `C:/Users/rlgh0/.codex/skills/log-analyzer`. Original v2 backup: `skill-backups/20260918T152200887948Z/log-analyzer` relative to Codex home. A final wording correction (count versus rate) also used the normal backup installer; the original v2 backup was verified independently. CLI listing does not print versions, so v3 is established by manifest 3.0.0 plus installed/source hash equality.
+The installer placed the skill in `$CODEX_HOME/skills/log-analyzer` and backed up the previous version under `$CODEX_HOME/skill-backups/`. The original v2 backup was verified independently. CLI listing does not print versions, so v3 is established by manifest 3.0.0 plus installed/source hash equality.
 
 Baseline 43 tests passed before editing. New tests validate manifest v3, frontmatter/modes/references, offline selected installation without vendor/cache and backup/preservation. Existing 43 tests remain, with only the approved log version/note exception and non-frozen date in the historical emulator test. The old baseline fixture is unchanged.
 

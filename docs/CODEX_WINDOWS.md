@@ -2,6 +2,8 @@
 
 Windows x64, Git, Python 3.11 이상과 Codex 로그인이 필요합니다. 아래 예시는 기본 사용자 폴더를 사용합니다. 사용자 지정 CODEX_HOME을 쓴다면 같은 경로를 모든 단계에 적용합니다. ZIP은 계속 사용할 폴더에 풀고 그 폴더에서 PowerShell을 엽니다. 플러그인 마켓플레이스가 이 경로를 참조합니다.
 
+HyperFrames 검사에서 파일 심볼릭 링크 생성이 `EPERM`으로 실패하면 [개발자 모드 설정과 검사 방법](HYPERFRAMES.md)을 참고합니다. 일반 스킬 설치에는 이 설정이 필요하지 않습니다.
+
 ## 새 PC 설치
 
 ```powershell
