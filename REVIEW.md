@@ -1,3 +1,7 @@
+# 2026-12-29 HyperFrames 교차 검증
+
+[Windows 설정과 Linux 실행 기록](docs/HYPERFRAMES.md)을 추가했다. HyperFrames 0.10.63과 0.10.79 모두 일반 권한 Windows에서 파일 심볼릭 링크 검사 2개를 통과했다. Windows가 건너뛰는 FFmpeg·FFprobe 입력 제한 검사를 포함해 Ubuntu에서 각 17개를 통과했다.
+
 # 2026-12-27 창작·시각화·쇼츠 스킬 검토
 
 [5개 프로젝트의 스킬 8개](docs/CREATIVE_SKILLS.md)를 원본 커밋에 고정했다. 총 95개 중 62개는 번들, 33개는 고정 원본이다. Scrolltide 빌드와 에셋은 배포본에 넣지 않는다.

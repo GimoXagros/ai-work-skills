@@ -71,7 +71,7 @@ CODEX_HOME을 사용하는 경우 위 `.codex` 대신 해당 경로를 사용합
 | Superpowers | 공식 Codex 플러그인 7.1.0 | 설치·등록 확인, 모든 다단계 workflow 검증은 아님 |
 | frontend-design | 고정 다운로드 | 포함된 라이선스 보존 |
 | Remotion | 12개 스킬 4.0.551 고정 다운로드 | 프로젝트별 Remotion 패키지 설치나 영상 렌더는 별도 |
-| HyperFrames | 공식 플러그인 + CLI 0.10.79 | Windows 긴 경로 설치 보완, 버전 확인. 영상 렌더는 별도 |
+| HyperFrames | 공식 플러그인 + CLI 0.10.79 | [Windows 심볼릭 링크·Ubuntu 미디어 입력 검사](HYPERFRAMES.md) 완료. 전체 영상 렌더는 별도 |
 | yt-dlp | CLI 2026.12.12 + 독립 안내 스킬 | 버전 확인. 사용자 콘텐츠 다운로드는 하지 않음 |
 | Whisper | 패키지 20250625 + 독립 안내 스킬 | CLI import/help 성공. 모델 가중치 다운로드·전사 정확도 검증은 별도 |
 | FFmpeg | 9.0.2 Windows essentials + 독립 안내 스킬 | 공식 다운로드 페이지가 안내하는 Gyan 빌드 SHA-256 검증. 합성 영상 1초 encode/probe/full decode 성공 |
