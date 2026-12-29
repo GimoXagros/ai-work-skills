@@ -197,7 +197,7 @@ All requested checks completed on 2026-09-19 Asia/Seoul (backup timestamps use U
 | source preservation | PASS | installer/setup/vendor/retired/other bundled skills/old fixtures unchanged |
 | git diff --check | PASS | final staged change set checked before commit |
 
-Installed destination: `$CODEX_HOME/skills/log-analyzer`, resolved on this PC to `C:/Users/rlgh0/.codex/skills/log-analyzer`. Original v2 backup: `skill-backups/20260918T152200887948Z/log-analyzer` relative to Codex home. A final wording correction (count versus rate) also used the normal backup installer; the original v2 backup was verified independently. CLI listing does not print versions, so v3 is established by manifest 3.0.0 plus installed/source hash equality.
+The installer placed the skill in `$CODEX_HOME/skills/log-analyzer` and backed up the previous version under `$CODEX_HOME/skill-backups/`. The original v2 backup was verified independently. CLI listing does not print versions, so v3 is established by manifest 3.0.0 plus installed/source hash equality.
 
 Baseline 43 tests passed before editing. New tests validate manifest v3, frontmatter/modes/references, offline selected installation without vendor/cache and backup/preservation. Existing 43 tests remain, with only the approved log version/note exception and non-frozen date in the historical emulator test. The old baseline fixture is unchanged.
 

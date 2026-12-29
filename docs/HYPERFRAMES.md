@@ -33,7 +33,7 @@ node --test "$scripts/locate.test.mjs" "$scripts/literal-media-paths.test.mjs"
 
 네 실행 모두 실패는 0개였다. Windows에서는 기존 설치본 0.10.63과 별도 체크아웃 0.10.79를 사용했다. 두 버전 모두 Node.js 24.22.0에서 실행했다. Windows는 NTFS, FFmpeg 9.0.2와 임시 Fontconfig 설정을 사용했다. Linux는 GitHub Actions에서 FFmpeg·FFprobe 6.1.1, NumPy 1.26.4로 실행했다.
 
-- [파일 링크 검사](https://github.com/heygen-com/hyperframes/blob/dab047359998ab4202982707096d40d4f28e1cd0/skills/hyperframes/scripts/locate.test.mjs#L75-L111)에서 개발자 모드를 켜기 전 0.10.63은 두 테스트 모두 링크 생성 시 `EPERM`으로 중단됐다. 설정 후 두 버전에서 `mark`, `overlay`, `region`은 링크 대상의 내용을 보존하고 출력 위치의 링크를 일반 PNG로 교체했다. 0.10.63에서는 별도로 `check.png`, `gv.png`, `gh.png`, `gc.png`의 링크 태그 `0xA000000C`, 원래 대상의 SHA-256 일치와 결과 PNG 디코딩을 확인했다.
+- [파일 링크 검사](https://github.com/heygen-com/hyperframes/blob/dab047359998ab4202982707096d40d4f28e1cd0/skills/hyperframes/scripts/locate.test.mjs#L75-L111)에서 개발자 모드를 켜기 전 0.10.63은 두 테스트 모두 링크 생성 시 `EPERM`으로 중단됐다. 설정 후 두 버전에서 `mark`, `overlay`, `region`은 링크 대상의 내용을 보존하고 출력 위치의 링크를 일반 PNG로 교체했다. 두 버전 모두 별도로 `check.png`, `gv.png`, `gh.png`, `gc.png`의 링크 태그 `0xA000000C`, 원래 대상의 SHA-256 일치와 결과 PNG 디코딩을 확인했다.
 - [POSIX 검사](https://github.com/heygen-com/hyperframes/blob/dab047359998ab4202982707096d40d4f28e1cd0/skills/hyperframes/scripts/literal-media-paths.test.mjs#L321-L457)는 임시 셸 스크립트로 FFmpeg·FFprobe 호출 인자를 기록하고 실제 실행 파일로 전달한다. 합성 영상과 이미지 처리, 자막 기반 자르기, 모션 비교, 영역 표시, 오디오 추출을 실행했다. 원본 테스트는 입력을 읽는 호출이 10건 이상이고 각 입력 앞에 파일 프로토콜과 허용 형식 목록 제한이 지정됐는지 확인한다.
 - [GitHub Actions 워크플로](../.github/workflows/hyperframes.yml)는 두 원본을 따로 받아 실행한다. POSIX 검사 통과 기록이 없거나 건너뛴 항목이 있으면 실패 처리한다. GitHub의 **Actions → HyperFrames media checks → Run workflow**에서 다시 실행할 수 있다.
 
